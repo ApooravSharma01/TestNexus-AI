@@ -55,3 +55,23 @@ test("the Ask view is only offered when the pack enables it", async ({ page }) =
   await page.goto("/#coverage/ask");
   await expect(page.getByRole("heading", { name: "Ask the docs" })).toBeVisible();
 });
+
+test("a pack with no suites offers the showcase start command", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await mockApi(page, { suites: [] });
+  await page.goto("/#runs/suites");
+  await expect(page.getByRole("heading", { name: "No suites yet" })).toBeVisible();
+  await page.getByRole("button", { name: "Copy the start command" }).click();
+  await expect(page.getByRole("button", { name: "Copied" })).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("PRODUCT_PACK=showcase npm run dev:all");
+});
+
+test("the overview tab shows each core feature with whether this pack turns it on", async ({ page }) => {
+  await mockApi(page);
+  await page.goto("/#overview/about");
+  await expect(page.getByRole("heading", { name: "Core features" })).toBeVisible();
+  const askCard = page.getByRole("listitem").filter({ hasText: "Ask the docs" });
+  await expect(askCard.getByText("On in this pack")).toBeVisible();
+  const prCard = page.getByRole("listitem").filter({ hasText: "Pull request analysis" });
+  await expect(prCard.getByText("Off in this pack")).toBeVisible();
+});
