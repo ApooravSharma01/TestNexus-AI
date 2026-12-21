@@ -98,8 +98,14 @@ export function search(index, question, limit = 5) {
   }));
 }
 
+/** Removes the markdown marks that read badly in a snippet: bold and code marks, heading hashes and list bullets. */
+function plainText(markdown) {
+  return markdown.replace(/\*\*|`|\*/g, "").replace(/^#+\s*/gm, "").replace(/^\s*[-+]\s+/gm, "");
+}
+
 /** A short piece of text around the first query word that appears, or the start of the section. */
-export function snippetFor(text, queryTerms, width = 260) {
+export function snippetFor(markdown, queryTerms, width = 260) {
+  const text = plainText(markdown);
   const lower = text.toLowerCase();
   let at = -1;
   for (const term of queryTerms) {

@@ -47,6 +47,12 @@ test("a snippet centres on the first matching word and marks cut text", () => {
   assert.ok(snippet.includes("target"));
 });
 
+test("a snippet drops markdown marks so answers read as plain text", () => {
+  const snippet = snippetFor("## Statuses\n- **delivered**: received by the `customer`.", ["delivered"], 200);
+  assert.ok(!/[*`#]/.test(snippet), `markdown left in: ${snippet}`);
+  assert.ok(snippet.includes("delivered: received by the customer"));
+});
+
 test("Ask refuses very short or very long questions and answers from the folder", () => {
   const dir = docsFolder();
   assert.match(askDocs(dir, "hi").error, /between 3 and 500/);
