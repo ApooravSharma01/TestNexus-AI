@@ -160,7 +160,7 @@ The dashboard has four areas, each answering one question. An area shows only th
 |---|---|---|---|
 | Release | Can we ship? | Summary: verdict from each suite's last run | always |
 | Runs | What ran, and what broke? | Suites, History, Performance | Performance view needs `performance` |
-| Changes | What changed, and is it tested? | PR analysis, Ticket to QA | `pr-analysis`, `ticket-qa` (not built yet) |
-| Coverage | Where are the gaps? | API catalog, Ask | `api-catalog`; Ask needs `ask` (not built yet) |
+| Changes | What changed, and is it tested? | PR analysis, Ticket to QA | `pr-analysis`, `ticket-qa` |
+| Coverage | Where are the gaps? | API catalog, Ask | `api-catalog`; Ask needs `ask` |
 
 Environment is a utility link in the header, separate from the areas. The verdict is a pure function of the suites' last results (`dashboard/src/lib/release.js`), so it never depends on a product.

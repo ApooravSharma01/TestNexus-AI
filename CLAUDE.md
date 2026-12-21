@@ -13,7 +13,7 @@ A product-independent test runner and dashboard. The engine has no product knowl
 - `src/suites/`: suite schema and the runner (`npm run <npmScript>`).
 - `src/store/runs.js`: run history in SQLite.
 - `src/products/`: pack loader.
-- `dashboard/`: React app (Suites, Runs, Environment).
+- `dashboard/`: React app (Overview, Release, Runs, Changes, Coverage, Environment). `dashboard/src/demo/` is the read-only demo build.
 - `products/`: packs. See `products/README.md`.
 
 ## Checks
