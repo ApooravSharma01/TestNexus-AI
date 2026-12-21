@@ -7,13 +7,20 @@ const ids = (areas) => areas.map((area) => area.id);
 
 test("with no features the navigation has Release and Runs only", () => {
   const areas = buildNav([]);
-  assert.deepEqual(ids(areas), ["release", "runs"]);
+  assert.deepEqual(ids(areas), ["release", "runs", "overview"]);
   assert.deepEqual(areas[1].views.map((view) => view.id), ["suites", "history"]);
+});
+
+test("Overview is always last, so Release stays the landing view", () => {
+  const areas = buildNav(["api-catalog", "performance", "pr-analysis", "ask", "ticket-qa"]);
+  assert.equal(areas[0].id, "release");
+  assert.equal(areas.at(-1).id, "overview");
+  assert.deepEqual(areas.at(-1).views.map((view) => view.id), ["about"]);
 });
 
 test("Changes and Coverage appear with their features, and each view only when its feature is on", () => {
   const all = buildNav(["api-catalog", "performance", "pr-analysis", "ask", "ticket-qa"]);
-  assert.deepEqual(ids(all), ["release", "runs", "changes", "coverage"]);
+  assert.deepEqual(ids(all), ["release", "runs", "changes", "coverage", "overview"]);
   assert.deepEqual(all[2].views.map((view) => view.id), ["pull-requests", "tickets"]);
   assert.deepEqual(all[3].views.map((view) => view.id), ["catalog", "ask"]);
   const onlyTickets = buildNav(["ticket-qa"]);

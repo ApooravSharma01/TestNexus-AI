@@ -14,6 +14,7 @@ import { PrAnalysis } from "./components/PrAnalysis.jsx";
 import { TicketQa } from "./components/TicketQa.jsx";
 import { Ask } from "./components/Ask.jsx";
 import { EnvStatus } from "./components/EnvStatus.jsx";
+import { Overview } from "./components/Overview.jsx";
 
 const POLL_IDLE_MS = 5000;
 const POLL_BUSY_MS = 1500;
@@ -147,6 +148,8 @@ export function App() {
     content = <Catalog />;
   } else if (route.area === "coverage" && route.view === "ask") {
     content = <Ask />;
+  } else if (route.area === "overview") {
+    content = <Overview />;
   }
 
   return (

@@ -39,6 +39,8 @@ export function buildNav(features = []) {
       ],
     });
   }
+  // Always last, so Release stays the landing view.
+  areas.push({ id: "overview", label: "Overview", views: [{ id: "about", label: "About" }] });
   return areas;
 }
 
