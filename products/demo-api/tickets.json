@@ -1,0 +1,16 @@
+[
+  {
+    "key": "SHOP-101",
+    "title": "Partial refunds for single items",
+    "criteria": [
+      "A partial refund can be issued for one item of an order",
+      "The remaining items of the order stay active",
+      "The customer receives the refund within five working days"
+    ]
+  },
+  {
+    "key": "SHOP-102",
+    "title": "Health check for the shop API",
+    "criteria": ["The health endpoint answers with status ok"]
+  }
+]

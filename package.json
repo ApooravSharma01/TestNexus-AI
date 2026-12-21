@@ -1,0 +1,32 @@
+{
+  "name": "testnexus-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Product-independent test runner and dashboard. A product is added as a pack under products/.",
+  "type": "module",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev:all": "node src/commands/dev-all.js",
+    "suite": "node src/commands/run-suite.js",
+    "test": "node --test",
+    "test:e2e": "playwright test",
+    "test:e2e:checkout": "playwright test tests/e2e/checkout.spec.js",
+    "test:e2e:login": "playwright test tests/e2e/auth.spec.js",
+    "dashboard:build": "npm --prefix dashboard run build",
+    "check": "find src tests -name \"*.js\" -print0 | xargs -0 -n1 node --check",
+    "demo-api": "node demo-api/server.js",
+    "demo-api:check": "node demo-api/check.js",
+    "test:dashboard": "playwright test -c playwright.dashboard.config.js",
+    "test:all": "npm test && npm run test:e2e && npm run test:dashboard"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1"
+  }
+}

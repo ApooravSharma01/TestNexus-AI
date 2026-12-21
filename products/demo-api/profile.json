@@ -1,0 +1,21 @@
+{
+  "id": "demo-api",
+  "displayName": "Demo shop API",
+  "targetLabel": "local demo API",
+  "description": "A small read-only API with every core feature switched on. Run it with npm run demo-api.",
+  "features": ["api-catalog", "performance", "pr-analysis", "ask", "ticket-qa"],
+  "sources": {
+    "openapi": "openapi.json",
+    "performance": {
+      "endpoints": [
+        { "name": "Health", "method": "GET", "path": "/health" },
+        { "name": "List items", "method": "GET", "path": "/items" },
+        { "name": "Get one item", "method": "GET", "path": "/items/1" }
+      ]
+    },
+    "git": { "provider": "local-git", "path": "DEMO_REPO_PATH", "baseBranch": "main" },
+    "docs": { "provider": "markdown", "dir": "docs" },
+    "tracker": { "provider": "file", "file": "tickets.json" },
+    "coverage": { "file": "coverage.json" }
+  }
+}

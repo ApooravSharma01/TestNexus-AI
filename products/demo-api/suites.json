@@ -1,0 +1,9 @@
+[
+  {
+    "id": "demo-api-health",
+    "label": "Demo API: health check",
+    "description": "Checks that the demo target answers /health. Uses TARGET_BASE_URL when set.",
+    "live": true,
+    "command": ["node", "demo-api/check.js"]
+  }
+]

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "demo-shop-checkout",
+    "label": "Demo shop: user can place an order",
+    "description": "Browser test of the bundled demo page (demo-app/index.html). No live target needed.",
+    "live": false,
+    "npmScript": "test:e2e:checkout"
+  },
+  {
+    "id": "demo-shop-login",
+    "label": "Demo shop: login accepts valid credentials and rejects empty input",
+    "description": "Browser test of the bundled demo page login.",
+    "live": false,
+    "npmScript": "test:e2e:login"
+  }
+]

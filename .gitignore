@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+
+# Test reports and artifacts
+coverage/
+playwright-report/
+test-results/
+reports/
+dashboard/dist/
+# Saved copy of suite runs, written by the suite runner API
+dashboard/public/suite-runs.json
+dashboard/public/so-flow-proof.json
+dashboard/public/so-cancel-proof.json
+dashboard/public/tenant-testdata.json
+dashboard/public/perf-latest.json
+dashboard/public/live-readiness.json
+
+# Operating system and editor files
+.DS_Store
+.vscode/
+
+dashboard/public/latest-report.json
+reports/pytest-junit.xml
+
+__pycache__/
+*.pyc
+tmp/
+
+# Local results database
+data/
+reports/ticket-*
+dashboard/public/latest-ticket.json

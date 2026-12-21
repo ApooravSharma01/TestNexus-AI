@@ -1,0 +1,21 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "Demo shop API", "version": "1.0.0" },
+  "paths": {
+    "/health": {
+      "get": { "summary": "Health check", "tags": ["system"], "responses": { "200": { "description": "OK" } } }
+    },
+    "/items": {
+      "get": { "summary": "List items", "tags": ["catalog"], "responses": { "200": { "description": "Items" } } }
+    },
+    "/items/{id}": {
+      "get": {
+        "summary": "Get one item",
+        "operationId": "getItem",
+        "tags": ["catalog"],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Item" }, "404": { "description": "Not found" } }
+      }
+    }
+  }
+}

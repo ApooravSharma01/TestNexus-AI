@@ -1,0 +1,9 @@
+[
+  {
+    "id": "example-smoke",
+    "label": "Example: smoke check",
+    "description": "Replace with your product's smoke test. Runs the npm script named here.",
+    "live": false,
+    "npmScript": "test"
+  }
+]

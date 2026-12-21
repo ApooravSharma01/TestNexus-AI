@@ -1,0 +1,4 @@
+[
+  { "paths": ["demo-api/**", "products/demo-api/**"], "suites": ["demo-api-health"] },
+  { "paths": ["src/**"], "suites": ["demo-api-health"] }
+]

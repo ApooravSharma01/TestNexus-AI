@@ -1,0 +1,23 @@
+# TestNexus AI
+
+A product-independent test runner and dashboard. The engine has no product knowledge. A product is a pack under `products/<id>/`, selected by `PRODUCT_PACK`.
+
+## Rules
+- Engine code (`src/`, `dashboard/src/`, `tests/unit/`) must not contain product names, hosts, endpoints, codes, or fixtures. Put them in a pack.
+- Never commit secrets. Target credentials come from `.env` or CI secrets only.
+- Never push without an explicit request.
+- Suites run one at a time. The run history is local (`RUNS_DB`).
+
+## Layout
+- `src/app.js`: starts the API. `src/server/server.js`: HTTP routes.
+- `src/suites/`: suite schema and the runner (`npm run <npmScript>`).
+- `src/store/runs.js`: run history in SQLite.
+- `src/products/`: pack loader.
+- `dashboard/`: React app (Suites, Runs, Environment).
+- `products/`: packs. See `products/README.md`.
+
+## Checks
+- `npm test`: unit tests.
+- `npm run check`: syntax of `src/` and `tests/`.
+- `npm run test:e2e`: browser tests of `demo-app/`.
+- `npm run dashboard:build`: production build of the dashboard.

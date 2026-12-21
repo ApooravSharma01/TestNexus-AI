@@ -1,0 +1,6 @@
+{
+  "id": "demo-shop",
+  "displayName": "Demo shop",
+  "targetLabel": "demo environment",
+  "description": "Browser tests of the bundled demo page. No live target needed."
+}
