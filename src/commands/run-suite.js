@@ -20,7 +20,7 @@ export async function main(argv = process.argv.slice(2)) {
   }
   const db = openRunsDb(env.runsDb);
   const runId = startRun(db, suite.id);
-  const result = await runSuite(suite, { timeoutMs: env.suiteTimeoutMs });
+  const result = await runSuite(suite, { timeoutMs: env.suiteTimeoutMs }).promise;
   finishRun(db, runId, result);
   console.log(`${suite.label}: ${result.status} (exit ${result.exitCode ?? "n/a"}, ${Math.round(result.durationMs / 1000)} s)`);
   return result.status === "passed" ? 0 : 1;
