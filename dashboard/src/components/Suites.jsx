@@ -14,20 +14,45 @@ function useElapsed(startedAt) {
   return startedAt ? Math.max(0, Date.now() - new Date(startedAt).getTime()) : null;
 }
 
+const SHOWCASE_START = "PRODUCT_PACK=showcase npm run dev:all";
+
+// Shown when the active pack has no suites. It points to the showcase pack, which has a working set of suites.
+function NoSuites() {
+  const [copied, setCopied] = useState(false);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(SHOWCASE_START);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  }
+
+  return (
+    <section className="panel empty-state" aria-labelledby="no-suites-title">
+      <h2 id="no-suites-title">No suites yet</h2>
+      <p>
+        The active product pack has no suites. Add them in <code>products/&lt;id&gt;/suites.json</code>. To see a working set first,
+        start the API with the showcase pack. Live suites also need <code>TARGET_BASE_URL</code>; the README shows the full command.
+      </p>
+      <p>
+        <code>{SHOWCASE_START}</code>
+      </p>
+      <button type="button" className="button" onClick={copy}>
+        {copied ? "Copied" : "Copy the start command"}
+      </button>
+      <p className="muted" role="status">
+        {copied ? "Paste it in a terminal in the project folder." : ""}
+      </p>
+    </section>
+  );
+}
+
 export function Suites({ suites, activeRun, onRun, onCancel, pending }) {
   const elapsed = useElapsed(activeRun?.startedAt);
 
-  if (suites.length === 0) {
-    return (
-      <section className="panel empty-state">
-        <h2>No suites yet</h2>
-        <p>
-          The active product pack has no suites. Add them in <code>products/&lt;id&gt;/suites.json</code>, then start the
-          API with <code>PRODUCT_PACK=&lt;id&gt;</code>. The product guide explains the steps.
-        </p>
-      </section>
-    );
-  }
+  if (suites.length === 0) return <NoSuites />;
 
   const busy = Boolean(activeRun);
   return (
