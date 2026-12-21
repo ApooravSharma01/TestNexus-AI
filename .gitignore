@@ -16,6 +16,7 @@ playwright-report/
 test-results/
 reports/
 dashboard/dist/
+dashboard/dist-demo/
 # Saved copy of suite runs, written by the suite runner API
 dashboard/public/suite-runs.json
 dashboard/public/so-flow-proof.json
