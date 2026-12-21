@@ -1,0 +1,49 @@
+[
+  {
+    "key": "SHOP-201",
+    "title": "Partial refunds for single items",
+    "criteria": [
+      "A partial refund can be issued for one item of an order",
+      "The remaining items of the order stay active",
+      "The customer receives the refund within five working days"
+    ]
+  },
+  {
+    "key": "SHOP-202",
+    "title": "Refund amount never exceeds the order total",
+    "criteria": [
+      "The refunded amount is shown on the order",
+      "A refund larger than the order total is rejected"
+    ]
+  },
+  {
+    "key": "SHOP-203",
+    "title": "Order list shows totals and status",
+    "criteria": [
+      "Each order shows its id, status and total",
+      "Cancelled orders are marked as cancelled"
+    ]
+  },
+  {
+    "key": "SHOP-204",
+    "title": "Export orders to CSV for the finance team",
+    "criteria": [
+      "The export contains one row per order",
+      "The export uses the same totals as the orders list",
+      "The export can be downloaded from the admin page"
+    ]
+  },
+  {
+    "key": "SHOP-205",
+    "title": "Return window is shown at checkout",
+    "criteria": [
+      "The checkout page states the 30-day return window",
+      "The window is calculated from the delivery date"
+    ]
+  },
+  {
+    "key": "SHOP-206",
+    "title": "Health check for the store API",
+    "criteria": ["The health endpoint answers with status ok"]
+  }
+]

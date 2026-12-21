@@ -1,0 +1,33 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "Acme Store API", "version": "1.2.0", "description": "Read-only endpoints of the demo target." },
+  "paths": {
+    "/health": {
+      "get": { "summary": "Health check", "operationId": "getHealth", "tags": ["system"], "responses": { "200": { "description": "Service is up" } } }
+    },
+    "/items": {
+      "get": { "summary": "List catalog items", "operationId": "listItems", "tags": ["catalog"], "responses": { "200": { "description": "Items" } } }
+    },
+    "/items/{id}": {
+      "get": {
+        "summary": "Get one catalog item",
+        "operationId": "getItem",
+        "tags": ["catalog"],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Item" }, "404": { "description": "Item not found" } }
+      }
+    },
+    "/orders": {
+      "get": { "summary": "List orders with totals and refunds", "operationId": "listOrders", "tags": ["orders"], "responses": { "200": { "description": "Orders" } } }
+    },
+    "/orders/{id}": {
+      "get": {
+        "summary": "Get one order with its line items",
+        "operationId": "getOrder",
+        "tags": ["orders"],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Order" }, "404": { "description": "Order not found" } }
+      }
+    }
+  }
+}

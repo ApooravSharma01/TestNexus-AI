@@ -11,9 +11,16 @@ TestNexus AI tests a product without knowing anything about it. A product is a *
 | File | Required | Contents |
 |---|---|---|
 | `profile.json` | yes | `id` (must match the folder name), `displayName` (up to 80 characters), `targetLabel` (up to 40 characters), optional `description`, optional `features` and `sources` |
-| `suites.json` | no | A list of suites. Each has `id`, `label`, `npmScript`, and optional `description` and `live` |
+| `suites.json` | no | A list of suites. Each has `id`, `label`, exactly one of `npmScript` or `command`, and optional `description`, `live` and `cwd` |
 
-Features a pack can turn on: `api-catalog` (needs `sources.openapi`, a .json OpenAPI 3.x file in the pack folder) and `performance` (needs `sources.performance.endpoints`; `GET` only unless `allowWrites` is true). See `products/demo-api` for a complete example.
+Features a pack can turn on, each in `features` with the source it needs in `sources`:
+- `api-catalog`: `sources.openapi`, a .json OpenAPI 3.x file in the pack folder.
+- `performance`: `sources.performance.endpoints`, relative paths. `GET` only unless `allowWrites` is true.
+- `pr-analysis`: `sources.git`, with `provider: local-git` and `path` set to the name of an environment variable that holds the repository folder. Optional `sources.coverage` maps files to suites.
+- `ask`: `sources.docs`, with `provider: markdown` and `dir` set to a folder in the pack.
+- `ticket-qa`: `sources.tracker`, with `provider: file` and `file` set to a JSON list of tickets with acceptance criteria.
+
+See `products/demo-api` for a complete example that turns on all five.
 
 Any other key in `profile.json` is rejected, so an obsolete or misspelt field fails at startup. A pack is checked when the API starts. A broken pack stops the start and names the problem.
 
@@ -41,3 +48,5 @@ Any other key in `profile.json` is rejected, so an obsolete or misspelt field fa
 ## Packs in this repository
 - `example`: template with one suite. Copy it to start a new pack.
 - `demo-shop`: two browser suites on the bundled `demo-app/` page. No live target needed.
+- `demo-api`: every feature on, against the bundled demo target (`npm run demo-api`).
+- `showcase`: a fictional store with every feature on and realistic data (six suites, tickets, pull requests, load tests). See the README's showcase section.

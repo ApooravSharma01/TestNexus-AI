@@ -1,0 +1,8 @@
+[
+  { "paths": ["demo-api/server.js"], "suites": ["showcase-health", "showcase-catalog-contract", "showcase-orders-contract", "showcase-refund-rules"] },
+  { "paths": ["api/items*", "api/catalog*"], "suites": ["showcase-catalog-contract"] },
+  { "paths": ["api/orders*", "api/refunds*"], "suites": ["showcase-orders-contract", "showcase-refund-rules"] },
+  { "paths": ["api/export*"], "suites": ["showcase-csv-export"] },
+  { "paths": ["web/**"], "suites": ["showcase-checkout-e2e"] },
+  { "paths": ["docs/**"], "suites": [] }
+]

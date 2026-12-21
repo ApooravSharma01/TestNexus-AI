@@ -1,0 +1,23 @@
+{
+  "id": "showcase",
+  "displayName": "Acme Store",
+  "targetLabel": "local demo API",
+  "description": "A fictional online store used to show every screen of the dashboard with realistic data. Run it with npm run demo-api, then the setup in the README.",
+  "features": ["api-catalog", "performance", "pr-analysis", "ask", "ticket-qa"],
+  "sources": {
+    "openapi": "openapi.json",
+    "performance": {
+      "endpoints": [
+        { "name": "Health", "method": "GET", "path": "/health" },
+        { "name": "List items", "method": "GET", "path": "/items" },
+        { "name": "Get one item", "method": "GET", "path": "/items/1" },
+        { "name": "List orders", "method": "GET", "path": "/orders" },
+        { "name": "Get one order", "method": "GET", "path": "/orders/1001" }
+      ]
+    },
+    "git": { "provider": "local-git", "path": "SHOWCASE_REPO_PATH", "baseBranch": "main" },
+    "docs": { "provider": "markdown", "dir": "docs" },
+    "tracker": { "provider": "file", "file": "tickets.json" },
+    "coverage": { "file": "coverage.json" }
+  }
+}

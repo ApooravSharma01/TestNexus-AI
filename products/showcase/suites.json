@@ -1,0 +1,44 @@
+[
+  {
+    "id": "showcase-health",
+    "label": "Health endpoint answers ok",
+    "description": "Checks that the target answers /health. Uses TARGET_BASE_URL.",
+    "live": true,
+    "command": ["node", "demo-api/check.js"]
+  },
+  {
+    "id": "showcase-catalog-contract",
+    "label": "Catalog list has id, name and price",
+    "description": "Checks the shape of GET /items.",
+    "live": true,
+    "command": ["node", "products/showcase/checks/catalog-contract.js"]
+  },
+  {
+    "id": "showcase-orders-contract",
+    "label": "Orders list and detail have the agreed fields",
+    "description": "Checks the shape of GET /orders and GET /orders/:id.",
+    "live": true,
+    "command": ["node", "products/showcase/checks/orders-contract.js"]
+  },
+  {
+    "id": "showcase-refund-rules",
+    "label": "Refunds never exceed the order total",
+    "description": "Checks that refunded amounts stay within the order total and that line items add up to it.",
+    "live": true,
+    "command": ["node", "products/showcase/checks/refund-rules.js"]
+  },
+  {
+    "id": "showcase-csv-export",
+    "label": "Orders export as CSV",
+    "description": "Checks GET /exports/orders.csv. The export is not built yet, so this suite fails on purpose.",
+    "live": true,
+    "command": ["node", "products/showcase/checks/csv-export.js"]
+  },
+  {
+    "id": "showcase-checkout-e2e",
+    "label": "Checkout page: place an order in the browser",
+    "description": "Browser test of the bundled demo page. No live target needed.",
+    "live": false,
+    "npmScript": "test:e2e:checkout"
+  }
+]
