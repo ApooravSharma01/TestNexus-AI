@@ -70,7 +70,7 @@ export function PrAnalysis() {
           </label>
           <label>
             <span>Head (branch or commit)</span>
-            <input value={head} onChange={(e) => setHead(e.target.value)} placeholder="feature/login" required />
+            <input value={head} onChange={(e) => setHead(e.target.value)} placeholder="branch or tag name" required />
           </label>
           <button type="submit" className="button" disabled={busy || !head.trim()}>
             {busy ? "Analysing…" : "Analyse"}

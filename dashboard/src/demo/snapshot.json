@@ -1,0 +1,1369 @@
+{
+  "generatedFrom": "showcase pack",
+  "entries": {
+    "GET /api/pack": {
+      "id": "showcase",
+      "displayName": "Acme Store",
+      "targetLabel": "local demo API",
+      "features": [
+        "api-catalog",
+        "performance",
+        "pr-analysis",
+        "ask",
+        "ticket-qa"
+      ]
+    },
+    "GET /api/env": {
+      "packId": "showcase",
+      "targetVariables": {
+        "TARGET_BASE_URL": true,
+        "TARGET_USER": false,
+        "TARGET_PASSWORD": false,
+        "TARGET_OAUTH_CLIENT_ID": false
+      },
+      "nodeVersion": "v25.9.0"
+    },
+    "GET /api/health": {
+      "ok": true
+    },
+    "GET /api/suites": {
+      "suites": [
+        {
+          "id": "showcase-health",
+          "label": "Health endpoint answers ok",
+          "description": "Checks that the target answers /health. Uses TARGET_BASE_URL.",
+          "live": true,
+          "run": "node demo-api/check.js",
+          "running": false,
+          "lastRun": {
+            "id": "65ceeaa6-9d3e-465a-a288-62185cef3e55",
+            "status": "passed",
+            "exitCode": 0,
+            "startedAt": "2026-12-21T16:11:01.447Z",
+            "durationMs": 68
+          }
+        },
+        {
+          "id": "showcase-catalog-contract",
+          "label": "Catalog list has id, name and price",
+          "description": "Checks the shape of GET /items.",
+          "live": true,
+          "run": "node products/showcase/checks/catalog-contract.js",
+          "running": false,
+          "lastRun": {
+            "id": "c5471c61-c825-4888-96f7-165715569d91",
+            "status": "passed",
+            "exitCode": 0,
+            "startedAt": "2026-12-21T16:11:01.568Z",
+            "durationMs": 70
+          }
+        },
+        {
+          "id": "showcase-orders-contract",
+          "label": "Orders list and detail have the agreed fields",
+          "description": "Checks the shape of GET /orders and GET /orders/:id.",
+          "live": true,
+          "run": "node products/showcase/checks/orders-contract.js",
+          "running": false,
+          "lastRun": {
+            "id": "8853069f-397c-4bf7-b707-222fa6a0a437",
+            "status": "passed",
+            "exitCode": 0,
+            "startedAt": "2026-12-21T16:11:01.690Z",
+            "durationMs": 88
+          }
+        },
+        {
+          "id": "showcase-refund-rules",
+          "label": "Refunds never exceed the order total",
+          "description": "Checks that refunded amounts stay within the order total and that line items add up to it.",
+          "live": true,
+          "run": "node products/showcase/checks/refund-rules.js",
+          "running": false,
+          "lastRun": {
+            "id": "81840e5c-17ff-4ae8-96d3-0ab14f7035de",
+            "status": "passed",
+            "exitCode": 0,
+            "startedAt": "2026-12-21T16:11:01.831Z",
+            "durationMs": 88
+          }
+        },
+        {
+          "id": "showcase-csv-export",
+          "label": "Orders export as CSV",
+          "description": "Checks GET /exports/orders.csv. The export is not built yet, so this suite fails on purpose.",
+          "live": true,
+          "run": "node products/showcase/checks/csv-export.js",
+          "running": false,
+          "lastRun": {
+            "id": "a82f3ecd-6ca3-45aa-8909-58517d3fe88a",
+            "status": "failed",
+            "exitCode": 1,
+            "startedAt": "2026-12-21T16:11:01.972Z",
+            "durationMs": 66
+          }
+        },
+        {
+          "id": "showcase-checkout-e2e",
+          "label": "Checkout page: place an order in the browser",
+          "description": "Browser test of the bundled demo page. No live target needed.",
+          "live": false,
+          "run": "npm run test:e2e:checkout",
+          "running": false,
+          "lastRun": {
+            "id": "1516a0c1-cb56-4bb5-b6d3-a412aa12b783",
+            "status": "passed",
+            "exitCode": 0,
+            "startedAt": "2026-12-21T16:23:18.836Z",
+            "durationMs": 743
+          }
+        }
+      ],
+      "activeRunId": null
+    },
+    "GET /api/runs": {
+      "runs": [
+        {
+          "id": "1516a0c1-cb56-4bb5-b6d3-a412aa12b783",
+          "suiteId": "showcase-checkout-e2e",
+          "status": "passed",
+          "exitCode": 0,
+          "startedAt": "2026-12-21T16:23:18.836Z",
+          "finishedAt": "2026-12-21T16:23:19.579Z",
+          "durationMs": 743
+        },
+        {
+          "id": "e1431481-516a-4443-8545-2f8a8f5982e0",
+          "suiteId": "showcase-checkout-e2e",
+          "status": "passed",
+          "exitCode": 0,
+          "startedAt": "2026-12-21T16:11:03.082Z",
+          "finishedAt": "2026-12-21T16:11:03.757Z",
+          "durationMs": 674
+        },
+        {
+          "id": "1458c49b-25e9-484a-93d7-9a1707f1dfc6",
+          "suiteId": "showcase-checkout-e2e",
+          "status": "passed",
+          "exitCode": 0,
+          "startedAt": "2026-12-21T16:11:02.091Z",
+          "finishedAt": "2026-12-21T16:11:03.030Z",
+          "durationMs": 939
+        },
+        {
+          "id": "a82f3ecd-6ca3-45aa-8909-58517d3fe88a",
+          "suiteId": "showcase-csv-export",
+          "status": "failed",
+          "exitCode": 1,
+          "startedAt": "2026-12-21T16:11:01.972Z",
+          "finishedAt": "2026-12-21T16:11:02.039Z",
+          "durationMs": 66
+        },
+        {
+          "id": "81840e5c-17ff-4ae8-96d3-0ab14f7035de",
+          "suiteId": "showcase-refund-rules",
+          "status": "passed",
+          "exitCode": 0,
+          "startedAt": "2026-12-21T16:11:01.831Z",
+          "finishedAt": "2026-12-21T16:11:01.920Z",
+          "durationMs": 88
+        },
+        {
+          "id": "8853069f-397c-4bf7-b707-222fa6a0a437",
+          "suiteId": "showcase-orders-contract",
+          "status": "passed",
+          "exitCode": 0,
+          "startedAt": "2026-12-21T16:11:01.690Z",
+          "finishedAt": "2026-12-21T16:11:01.779Z",
+          "durationMs": 88
+        },
+        {
+          "id": "c5471c61-c825-4888-96f7-165715569d91",
+          "suiteId": "showcase-catalog-contract",
+          "status": "passed",
+          "exitCode": 0,
+          "startedAt": "2026-12-21T16:11:01.568Z",
+          "finishedAt": "2026-12-21T16:11:01.638Z",
+          "durationMs": 70
+        },
+        {
+          "id": "65ceeaa6-9d3e-465a-a288-62185cef3e55",
+          "suiteId": "showcase-health",
+          "status": "passed",
+          "exitCode": 0,
+          "startedAt": "2026-12-21T16:11:01.447Z",
+          "finishedAt": "2026-12-21T16:11:01.516Z",
+          "durationMs": 68
+        },
+        {
+          "id": "2a381853-8138-476b-9cca-6835a9344415",
+          "suiteId": "showcase-csv-export",
+          "status": "failed",
+          "exitCode": 1,
+          "startedAt": "2026-12-21T16:11:01.329Z",
+          "finishedAt": "2026-12-21T16:11:01.395Z",
+          "durationMs": 65
+        },
+        {
+          "id": "e716f05f-b75e-4169-9352-66f45fde6bc7",
+          "suiteId": "showcase-refund-rules",
+          "status": "passed",
+          "exitCode": 0,
+          "startedAt": "2026-12-21T16:11:01.185Z",
+          "finishedAt": "2026-12-21T16:11:01.276Z",
+          "durationMs": 90
+        },
+        {
+          "id": "14fc9a7b-a222-4efc-9d1f-9473307736a1",
+          "suiteId": "showcase-orders-contract",
+          "status": "passed",
+          "exitCode": 0,
+          "startedAt": "2026-12-21T16:11:01.046Z",
+          "finishedAt": "2026-12-21T16:11:01.133Z",
+          "durationMs": 86
+        },
+        {
+          "id": "f5e3359b-e902-443d-a442-0c6f2883b13f",
+          "suiteId": "showcase-catalog-contract",
+          "status": "passed",
+          "exitCode": 0,
+          "startedAt": "2026-12-21T16:11:00.925Z",
+          "finishedAt": "2026-12-21T16:11:00.994Z",
+          "durationMs": 68
+        },
+        {
+          "id": "73115db3-6946-4ce2-b387-16314004750b",
+          "suiteId": "showcase-health",
+          "status": "passed",
+          "exitCode": 0,
+          "startedAt": "2026-12-21T16:11:00.805Z",
+          "finishedAt": "2026-12-21T16:11:00.874Z",
+          "durationMs": 69
+        },
+        {
+          "id": "5ec06bb3-e3a8-4bc4-bafa-0cb84bef05af",
+          "suiteId": "showcase-csv-export",
+          "status": "failed",
+          "exitCode": 1,
+          "startedAt": "2026-12-21T16:11:00.683Z",
+          "finishedAt": "2026-12-21T16:11:00.753Z",
+          "durationMs": 69
+        },
+        {
+          "id": "c3eb4f26-92a8-413f-947f-5919039b6ccb",
+          "suiteId": "showcase-refund-rules",
+          "status": "passed",
+          "exitCode": 0,
+          "startedAt": "2026-12-21T16:11:00.537Z",
+          "finishedAt": "2026-12-21T16:11:00.630Z",
+          "durationMs": 92
+        },
+        {
+          "id": "980e7bf2-fb58-46a1-b992-140413d6227f",
+          "suiteId": "showcase-orders-contract",
+          "status": "passed",
+          "exitCode": 0,
+          "startedAt": "2026-12-21T16:11:00.391Z",
+          "finishedAt": "2026-12-21T16:11:00.485Z",
+          "durationMs": 93
+        },
+        {
+          "id": "a17fc50c-2595-408f-bc03-a2fb63b79cca",
+          "suiteId": "showcase-catalog-contract",
+          "status": "passed",
+          "exitCode": 0,
+          "startedAt": "2026-12-21T16:11:00.272Z",
+          "finishedAt": "2026-12-21T16:11:00.340Z",
+          "durationMs": 67
+        },
+        {
+          "id": "38ea99aa-5356-4bec-93cb-0412a4f23b97",
+          "suiteId": "showcase-health",
+          "status": "passed",
+          "exitCode": 0,
+          "startedAt": "2026-12-21T16:11:00.149Z",
+          "finishedAt": "2026-12-21T16:11:00.221Z",
+          "durationMs": 70
+        }
+      ]
+    },
+    "GET /api/runs/1516a0c1-cb56-4bb5-b6d3-a412aa12b783": {
+      "id": "1516a0c1-cb56-4bb5-b6d3-a412aa12b783",
+      "suiteId": "showcase-checkout-e2e",
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-21T16:23:18.836Z",
+      "finishedAt": "2026-12-21T16:23:19.579Z",
+      "durationMs": 743,
+      "output": "\n> testnexus-ai@1.0.0 test:e2e:checkout\n> playwright test tests/e2e/checkout.spec.js\n\n\nRunning 1 test using 1 worker\n\n  ✓  1 tests/e2e/checkout.spec.js:7:1 › user can place an order (87ms)\n\n  1 passed (385ms)\n"
+    },
+    "GET /api/runs/e1431481-516a-4443-8545-2f8a8f5982e0": {
+      "id": "e1431481-516a-4443-8545-2f8a8f5982e0",
+      "suiteId": "showcase-checkout-e2e",
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-21T16:11:03.082Z",
+      "finishedAt": "2026-12-21T16:11:03.757Z",
+      "durationMs": 674,
+      "output": "\n> testnexus-ai@1.0.0 test:e2e:checkout\n> playwright test tests/e2e/checkout.spec.js\n\n\nRunning 1 test using 1 worker\n\n  ✓  1 tests/e2e/checkout.spec.js:7:1 › user can place an order (85ms)\n\n  1 passed (369ms)\n"
+    },
+    "GET /api/runs/1458c49b-25e9-484a-93d7-9a1707f1dfc6": {
+      "id": "1458c49b-25e9-484a-93d7-9a1707f1dfc6",
+      "suiteId": "showcase-checkout-e2e",
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-21T16:11:02.091Z",
+      "finishedAt": "2026-12-21T16:11:03.030Z",
+      "durationMs": 939,
+      "output": "\n> testnexus-ai@1.0.0 test:e2e:checkout\n> playwright test tests/e2e/checkout.spec.js\n\n\nRunning 1 test using 1 worker\n\n  ✓  1 tests/e2e/checkout.spec.js:7:1 › user can place an order (214ms)\n\n  1 passed (630ms)\n"
+    },
+    "GET /api/runs/a82f3ecd-6ca3-45aa-8909-58517d3fe88a": {
+      "id": "a82f3ecd-6ca3-45aa-8909-58517d3fe88a",
+      "suiteId": "showcase-csv-export",
+      "status": "failed",
+      "exitCode": 1,
+      "startedAt": "2026-12-21T16:11:01.972Z",
+      "finishedAt": "2026-12-21T16:11:02.039Z",
+      "durationMs": 66,
+      "output": "Expected HTTP 200 from /exports/orders.csv, got 404. The export is not built yet.\n"
+    },
+    "GET /api/runs/81840e5c-17ff-4ae8-96d3-0ab14f7035de": {
+      "id": "81840e5c-17ff-4ae8-96d3-0ab14f7035de",
+      "suiteId": "showcase-refund-rules",
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-21T16:11:01.831Z",
+      "finishedAt": "2026-12-21T16:11:01.920Z",
+      "durationMs": 88,
+      "output": "OK refund rules hold for 4 orders\n"
+    },
+    "GET /api/runs/8853069f-397c-4bf7-b707-222fa6a0a437": {
+      "id": "8853069f-397c-4bf7-b707-222fa6a0a437",
+      "suiteId": "showcase-orders-contract",
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-21T16:11:01.690Z",
+      "finishedAt": "2026-12-21T16:11:01.779Z",
+      "durationMs": 88,
+      "output": "OK 4 orders and the detail of order 1001\n"
+    },
+    "GET /api/runs/c5471c61-c825-4888-96f7-165715569d91": {
+      "id": "c5471c61-c825-4888-96f7-165715569d91",
+      "suiteId": "showcase-catalog-contract",
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-21T16:11:01.568Z",
+      "finishedAt": "2026-12-21T16:11:01.638Z",
+      "durationMs": 70,
+      "output": "OK 3 items have id, name and price\n"
+    },
+    "GET /api/runs/65ceeaa6-9d3e-465a-a288-62185cef3e55": {
+      "id": "65ceeaa6-9d3e-465a-a288-62185cef3e55",
+      "suiteId": "showcase-health",
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-21T16:11:01.447Z",
+      "finishedAt": "2026-12-21T16:11:01.516Z",
+      "durationMs": 68,
+      "output": "OK http://127.0.0.1:4501/health\n"
+    },
+    "GET /api/runs/2a381853-8138-476b-9cca-6835a9344415": {
+      "id": "2a381853-8138-476b-9cca-6835a9344415",
+      "suiteId": "showcase-csv-export",
+      "status": "failed",
+      "exitCode": 1,
+      "startedAt": "2026-12-21T16:11:01.329Z",
+      "finishedAt": "2026-12-21T16:11:01.395Z",
+      "durationMs": 65,
+      "output": "Expected HTTP 200 from /exports/orders.csv, got 404. The export is not built yet.\n"
+    },
+    "GET /api/runs/e716f05f-b75e-4169-9352-66f45fde6bc7": {
+      "id": "e716f05f-b75e-4169-9352-66f45fde6bc7",
+      "suiteId": "showcase-refund-rules",
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-21T16:11:01.185Z",
+      "finishedAt": "2026-12-21T16:11:01.276Z",
+      "durationMs": 90,
+      "output": "OK refund rules hold for 4 orders\n"
+    },
+    "GET /api/runs/14fc9a7b-a222-4efc-9d1f-9473307736a1": {
+      "id": "14fc9a7b-a222-4efc-9d1f-9473307736a1",
+      "suiteId": "showcase-orders-contract",
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-21T16:11:01.046Z",
+      "finishedAt": "2026-12-21T16:11:01.133Z",
+      "durationMs": 86,
+      "output": "OK 4 orders and the detail of order 1001\n"
+    },
+    "GET /api/runs/f5e3359b-e902-443d-a442-0c6f2883b13f": {
+      "id": "f5e3359b-e902-443d-a442-0c6f2883b13f",
+      "suiteId": "showcase-catalog-contract",
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-21T16:11:00.925Z",
+      "finishedAt": "2026-12-21T16:11:00.994Z",
+      "durationMs": 68,
+      "output": "OK 3 items have id, name and price\n"
+    },
+    "GET /api/runs/73115db3-6946-4ce2-b387-16314004750b": {
+      "id": "73115db3-6946-4ce2-b387-16314004750b",
+      "suiteId": "showcase-health",
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-21T16:11:00.805Z",
+      "finishedAt": "2026-12-21T16:11:00.874Z",
+      "durationMs": 69,
+      "output": "OK http://127.0.0.1:4501/health\n"
+    },
+    "GET /api/runs/5ec06bb3-e3a8-4bc4-bafa-0cb84bef05af": {
+      "id": "5ec06bb3-e3a8-4bc4-bafa-0cb84bef05af",
+      "suiteId": "showcase-csv-export",
+      "status": "failed",
+      "exitCode": 1,
+      "startedAt": "2026-12-21T16:11:00.683Z",
+      "finishedAt": "2026-12-21T16:11:00.753Z",
+      "durationMs": 69,
+      "output": "Expected HTTP 200 from /exports/orders.csv, got 404. The export is not built yet.\n"
+    },
+    "GET /api/runs/c3eb4f26-92a8-413f-947f-5919039b6ccb": {
+      "id": "c3eb4f26-92a8-413f-947f-5919039b6ccb",
+      "suiteId": "showcase-refund-rules",
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-21T16:11:00.537Z",
+      "finishedAt": "2026-12-21T16:11:00.630Z",
+      "durationMs": 92,
+      "output": "OK refund rules hold for 4 orders\n"
+    },
+    "GET /api/runs/980e7bf2-fb58-46a1-b992-140413d6227f": {
+      "id": "980e7bf2-fb58-46a1-b992-140413d6227f",
+      "suiteId": "showcase-orders-contract",
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-21T16:11:00.391Z",
+      "finishedAt": "2026-12-21T16:11:00.485Z",
+      "durationMs": 93,
+      "output": "OK 4 orders and the detail of order 1001\n"
+    },
+    "GET /api/runs/a17fc50c-2595-408f-bc03-a2fb63b79cca": {
+      "id": "a17fc50c-2595-408f-bc03-a2fb63b79cca",
+      "suiteId": "showcase-catalog-contract",
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-21T16:11:00.272Z",
+      "finishedAt": "2026-12-21T16:11:00.340Z",
+      "durationMs": 67,
+      "output": "OK 3 items have id, name and price\n"
+    },
+    "GET /api/runs/38ea99aa-5356-4bec-93cb-0412a4f23b97": {
+      "id": "38ea99aa-5356-4bec-93cb-0412a4f23b97",
+      "suiteId": "showcase-health",
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-21T16:11:00.149Z",
+      "finishedAt": "2026-12-21T16:11:00.221Z",
+      "durationMs": 70,
+      "output": "OK http://127.0.0.1:4501/health\n"
+    },
+    "GET /api/performance/runs": {
+      "runs": [
+        {
+          "id": "4af7da2e-2a6a-4ee3-a21c-73e488094499",
+          "status": "passed",
+          "users": 20,
+          "seconds": 12,
+          "startedAt": "2026-12-21T16:11:48.209Z",
+          "finishedAt": "2026-12-21T16:12:00.291Z"
+        },
+        {
+          "id": "e611afdc-304f-4fc5-ab10-53bdbd753ae5",
+          "status": "passed",
+          "users": 10,
+          "seconds": 12,
+          "startedAt": "2026-12-21T16:11:33.179Z",
+          "finishedAt": "2026-12-21T16:11:45.245Z"
+        },
+        {
+          "id": "2f4a6795-f719-46da-9b7b-a83ff8ba3a13",
+          "status": "passed",
+          "users": 5,
+          "seconds": 10,
+          "startedAt": "2026-12-21T16:11:19.142Z",
+          "finishedAt": "2026-12-21T16:11:29.192Z"
+        }
+      ],
+      "activeRunId": null
+    },
+    "GET /api/performance/runs/4af7da2e-2a6a-4ee3-a21c-73e488094499": {
+      "id": "4af7da2e-2a6a-4ee3-a21c-73e488094499",
+      "status": "passed",
+      "users": 20,
+      "seconds": 12,
+      "startedAt": "2026-12-21T16:11:48.209Z",
+      "finishedAt": "2026-12-21T16:12:00.291Z",
+      "error": null,
+      "result": {
+        "stopped": false,
+        "durationMs": 12037,
+        "users": 20,
+        "seconds": 12,
+        "perEndpoint": [
+          {
+            "name": "Health",
+            "method": "GET",
+            "path": "/health",
+            "requests": 86722,
+            "errors": 0,
+            "errorRate": 0,
+            "meanMs": 1,
+            "p50Ms": 0,
+            "p95Ms": 1,
+            "p99Ms": 5,
+            "maxMs": 15
+          },
+          {
+            "name": "List items",
+            "method": "GET",
+            "path": "/items",
+            "requests": 86721,
+            "errors": 0,
+            "errorRate": 0,
+            "meanMs": 1,
+            "p50Ms": 0,
+            "p95Ms": 1,
+            "p99Ms": 5,
+            "maxMs": 15
+          },
+          {
+            "name": "Get one item",
+            "method": "GET",
+            "path": "/items/1",
+            "requests": 86719,
+            "errors": 0,
+            "errorRate": 0,
+            "meanMs": 1,
+            "p50Ms": 0,
+            "p95Ms": 1,
+            "p99Ms": 5,
+            "maxMs": 14
+          },
+          {
+            "name": "List orders",
+            "method": "GET",
+            "path": "/orders",
+            "requests": 86720,
+            "errors": 0,
+            "errorRate": 0,
+            "meanMs": 1,
+            "p50Ms": 0,
+            "p95Ms": 1,
+            "p99Ms": 5,
+            "maxMs": 14
+          },
+          {
+            "name": "Get one order",
+            "method": "GET",
+            "path": "/orders/1001",
+            "requests": 86721,
+            "errors": 0,
+            "errorRate": 0,
+            "meanMs": 1,
+            "p50Ms": 0,
+            "p95Ms": 1,
+            "p99Ms": 5,
+            "maxMs": 14
+          }
+        ],
+        "overall": {
+          "requests": 433603,
+          "errors": 0,
+          "errorRate": 0,
+          "meanMs": 1,
+          "p50Ms": 0,
+          "p95Ms": 1,
+          "p99Ms": 5,
+          "maxMs": 15
+        }
+      }
+    },
+    "GET /api/performance/runs/e611afdc-304f-4fc5-ab10-53bdbd753ae5": {
+      "id": "e611afdc-304f-4fc5-ab10-53bdbd753ae5",
+      "status": "passed",
+      "users": 10,
+      "seconds": 12,
+      "startedAt": "2026-12-21T16:11:33.179Z",
+      "finishedAt": "2026-12-21T16:11:45.245Z",
+      "error": null,
+      "result": {
+        "stopped": false,
+        "durationMs": 12032,
+        "users": 10,
+        "seconds": 12,
+        "perEndpoint": [
+          {
+            "name": "Health",
+            "method": "GET",
+            "path": "/health",
+            "requests": 81487,
+            "errors": 0,
+            "errorRate": 0,
+            "meanMs": 0,
+            "p50Ms": 0,
+            "p95Ms": 1,
+            "p99Ms": 3,
+            "maxMs": 16
+          },
+          {
+            "name": "List items",
+            "method": "GET",
+            "path": "/items",
+            "requests": 81488,
+            "errors": 0,
+            "errorRate": 0,
+            "meanMs": 0,
+            "p50Ms": 0,
+            "p95Ms": 1,
+            "p99Ms": 3,
+            "maxMs": 16
+          },
+          {
+            "name": "Get one item",
+            "method": "GET",
+            "path": "/items/1",
+            "requests": 81485,
+            "errors": 0,
+            "errorRate": 0,
+            "meanMs": 0,
+            "p50Ms": 0,
+            "p95Ms": 1,
+            "p99Ms": 3,
+            "maxMs": 16
+          },
+          {
+            "name": "List orders",
+            "method": "GET",
+            "path": "/orders",
+            "requests": 81485,
+            "errors": 0,
+            "errorRate": 0,
+            "meanMs": 0,
+            "p50Ms": 0,
+            "p95Ms": 1,
+            "p99Ms": 3,
+            "maxMs": 16
+          },
+          {
+            "name": "Get one order",
+            "method": "GET",
+            "path": "/orders/1001",
+            "requests": 81487,
+            "errors": 0,
+            "errorRate": 0,
+            "meanMs": 0,
+            "p50Ms": 0,
+            "p95Ms": 1,
+            "p99Ms": 3,
+            "maxMs": 16
+          }
+        ],
+        "overall": {
+          "requests": 407432,
+          "errors": 0,
+          "errorRate": 0,
+          "meanMs": 0,
+          "p50Ms": 0,
+          "p95Ms": 1,
+          "p99Ms": 3,
+          "maxMs": 16
+        }
+      }
+    },
+    "GET /api/performance/runs/2f4a6795-f719-46da-9b7b-a83ff8ba3a13": {
+      "id": "2f4a6795-f719-46da-9b7b-a83ff8ba3a13",
+      "status": "passed",
+      "users": 5,
+      "seconds": 10,
+      "startedAt": "2026-12-21T16:11:19.142Z",
+      "finishedAt": "2026-12-21T16:11:29.192Z",
+      "error": null,
+      "result": {
+        "stopped": false,
+        "durationMs": 10024,
+        "users": 5,
+        "seconds": 10,
+        "perEndpoint": [
+          {
+            "name": "Health",
+            "method": "GET",
+            "path": "/health",
+            "requests": 62893,
+            "errors": 0,
+            "errorRate": 0,
+            "meanMs": 0,
+            "p50Ms": 0,
+            "p95Ms": 1,
+            "p99Ms": 1,
+            "maxMs": 10
+          },
+          {
+            "name": "List items",
+            "method": "GET",
+            "path": "/items",
+            "requests": 62894,
+            "errors": 0,
+            "errorRate": 0,
+            "meanMs": 0,
+            "p50Ms": 0,
+            "p95Ms": 1,
+            "p99Ms": 1,
+            "maxMs": 12
+          },
+          {
+            "name": "Get one item",
+            "method": "GET",
+            "path": "/items/1",
+            "requests": 62894,
+            "errors": 0,
+            "errorRate": 0,
+            "meanMs": 0,
+            "p50Ms": 0,
+            "p95Ms": 1,
+            "p99Ms": 1,
+            "maxMs": 12
+          },
+          {
+            "name": "List orders",
+            "method": "GET",
+            "path": "/orders",
+            "requests": 62893,
+            "errors": 0,
+            "errorRate": 0,
+            "meanMs": 0,
+            "p50Ms": 0,
+            "p95Ms": 1,
+            "p99Ms": 1,
+            "maxMs": 12
+          },
+          {
+            "name": "Get one order",
+            "method": "GET",
+            "path": "/orders/1001",
+            "requests": 62892,
+            "errors": 0,
+            "errorRate": 0,
+            "meanMs": 0,
+            "p50Ms": 0,
+            "p95Ms": 1,
+            "p99Ms": 1,
+            "maxMs": 10
+          }
+        ],
+        "overall": {
+          "requests": 314466,
+          "errors": 0,
+          "errorRate": 0,
+          "meanMs": 0,
+          "p50Ms": 0,
+          "p95Ms": 1,
+          "p99Ms": 1,
+          "maxMs": 12
+        }
+      }
+    },
+    "GET /api/pr/reviews": {
+      "reviews": [
+        {
+          "id": "c38a6881-fa6e-48e6-9f52-eb82cbbec980",
+          "base": "main",
+          "head": "feature/order-status",
+          "createdAt": "2026-12-21T16:12:07.373Z",
+          "verdict": "covered",
+          "summary": {
+            "files": 1,
+            "added": 3,
+            "removed": 0
+          }
+        },
+        {
+          "id": "0140e4dd-348b-4f0a-b24e-c451c24bb7d9",
+          "base": "main",
+          "head": "feature/return-window",
+          "createdAt": "2026-12-21T16:12:07.356Z",
+          "verdict": "partly",
+          "summary": {
+            "files": 2,
+            "added": 3,
+            "removed": 1
+          }
+        },
+        {
+          "id": "e671cda9-a8fe-4eaf-99d5-b4e934a1a6e0",
+          "base": "main",
+          "head": "feature/order-export",
+          "createdAt": "2026-12-21T16:12:07.337Z",
+          "verdict": "covered",
+          "summary": {
+            "files": 1,
+            "added": 4,
+            "removed": 0
+          }
+        },
+        {
+          "id": "a5fdf7c8-525f-4a3b-aacf-9c1ab8f08742",
+          "base": "main",
+          "head": "feature/partial-refunds",
+          "createdAt": "2026-12-21T16:12:07.319Z",
+          "verdict": "partly",
+          "summary": {
+            "files": 2,
+            "added": 8,
+            "removed": 0
+          }
+        }
+      ]
+    },
+    "GET /api/pr/reviews/c38a6881-fa6e-48e6-9f52-eb82cbbec980": {
+      "id": "c38a6881-fa6e-48e6-9f52-eb82cbbec980",
+      "base": "main",
+      "head": "feature/order-status",
+      "createdAt": "2026-12-21T16:12:07.373Z",
+      "verdict": "covered",
+      "summary": {
+        "files": 1,
+        "added": 3,
+        "removed": 0
+      },
+      "files": [
+        {
+          "path": "api/orders.js",
+          "added": 3,
+          "removed": 0,
+          "suites": [
+            "showcase-orders-contract",
+            "showcase-refund-rules"
+          ]
+        }
+      ],
+      "unmapped": [],
+      "suggestedSuites": [
+        "showcase-orders-contract",
+        "showcase-refund-rules"
+      ],
+      "unknownSuites": []
+    },
+    "GET /api/pr/reviews/0140e4dd-348b-4f0a-b24e-c451c24bb7d9": {
+      "id": "0140e4dd-348b-4f0a-b24e-c451c24bb7d9",
+      "base": "main",
+      "head": "feature/return-window",
+      "createdAt": "2026-12-21T16:12:07.356Z",
+      "verdict": "partly",
+      "summary": {
+        "files": 2,
+        "added": 3,
+        "removed": 1
+      },
+      "files": [
+        {
+          "path": "docs/returns.md",
+          "added": 2,
+          "removed": 0,
+          "suites": []
+        },
+        {
+          "path": "web/checkout.html",
+          "added": 1,
+          "removed": 1,
+          "suites": [
+            "showcase-checkout-e2e"
+          ]
+        }
+      ],
+      "unmapped": [
+        "docs/returns.md"
+      ],
+      "suggestedSuites": [
+        "showcase-checkout-e2e"
+      ],
+      "unknownSuites": []
+    },
+    "GET /api/pr/reviews/e671cda9-a8fe-4eaf-99d5-b4e934a1a6e0": {
+      "id": "e671cda9-a8fe-4eaf-99d5-b4e934a1a6e0",
+      "base": "main",
+      "head": "feature/order-export",
+      "createdAt": "2026-12-21T16:12:07.337Z",
+      "verdict": "covered",
+      "summary": {
+        "files": 1,
+        "added": 4,
+        "removed": 0
+      },
+      "files": [
+        {
+          "path": "api/export.js",
+          "added": 4,
+          "removed": 0,
+          "suites": [
+            "showcase-csv-export"
+          ]
+        }
+      ],
+      "unmapped": [],
+      "suggestedSuites": [
+        "showcase-csv-export"
+      ],
+      "unknownSuites": []
+    },
+    "GET /api/pr/reviews/a5fdf7c8-525f-4a3b-aacf-9c1ab8f08742": {
+      "id": "a5fdf7c8-525f-4a3b-aacf-9c1ab8f08742",
+      "base": "main",
+      "head": "feature/partial-refunds",
+      "createdAt": "2026-12-21T16:12:07.319Z",
+      "verdict": "partly",
+      "summary": {
+        "files": 2,
+        "added": 8,
+        "removed": 0
+      },
+      "files": [
+        {
+          "path": "api/refunds.js",
+          "added": 5,
+          "removed": 0,
+          "suites": [
+            "showcase-orders-contract",
+            "showcase-refund-rules"
+          ]
+        },
+        {
+          "path": "docs/refunds.md",
+          "added": 3,
+          "removed": 0,
+          "suites": []
+        }
+      ],
+      "unmapped": [
+        "docs/refunds.md"
+      ],
+      "suggestedSuites": [
+        "showcase-orders-contract",
+        "showcase-refund-rules"
+      ],
+      "unknownSuites": []
+    },
+    "GET /api/tickets": {
+      "tickets": [
+        {
+          "key": "SHOP-201",
+          "title": "Partial refunds for single items",
+          "criteria": 3,
+          "signoff": {
+            "state": "ready",
+            "detail": "All 3 cases passed."
+          }
+        },
+        {
+          "key": "SHOP-202",
+          "title": "Refund amount never exceeds the order total",
+          "criteria": 2,
+          "signoff": {
+            "state": "blocked",
+            "detail": "1 case(s) failed or are blocked."
+          }
+        },
+        {
+          "key": "SHOP-203",
+          "title": "Order list shows totals and status",
+          "criteria": 2,
+          "signoff": {
+            "state": "ready",
+            "detail": "All 2 cases passed."
+          }
+        },
+        {
+          "key": "SHOP-204",
+          "title": "Export orders to CSV for the finance team",
+          "criteria": 3,
+          "signoff": {
+            "state": "blocked",
+            "detail": "3 case(s) failed or are blocked."
+          }
+        },
+        {
+          "key": "SHOP-205",
+          "title": "Return window is shown at checkout",
+          "criteria": 2,
+          "signoff": {
+            "state": "ready",
+            "detail": "All 2 cases passed."
+          }
+        },
+        {
+          "key": "SHOP-206",
+          "title": "Health check for the store API",
+          "criteria": 1,
+          "signoff": {
+            "state": "ready",
+            "detail": "All 1 cases passed."
+          }
+        }
+      ]
+    },
+    "GET /api/tickets/SHOP-201": {
+      "key": "SHOP-201",
+      "title": "Partial refunds for single items",
+      "criteria": [
+        "A partial refund can be issued for one item of an order",
+        "The remaining items of the order stay active",
+        "The customer receives the refund within five working days"
+      ],
+      "cases": [
+        {
+          "position": 0,
+          "criterion": "A partial refund can be issued for one item of an order",
+          "status": "pass",
+          "note": "Partial refund issued for one line",
+          "updatedAt": "2026-12-21T16:12:13.368Z"
+        },
+        {
+          "position": 1,
+          "criterion": "The remaining items of the order stay active",
+          "status": "pass",
+          "note": "Other lines stay active",
+          "updatedAt": "2026-12-21T16:12:13.382Z"
+        },
+        {
+          "position": 2,
+          "criterion": "The customer receives the refund within five working days",
+          "status": "pass",
+          "note": "Refund arrives within five working days",
+          "updatedAt": "2026-12-21T16:12:13.393Z"
+        }
+      ],
+      "signoff": {
+        "state": "ready",
+        "detail": "All 3 cases passed."
+      }
+    },
+    "GET /api/tickets/SHOP-202": {
+      "key": "SHOP-202",
+      "title": "Refund amount never exceeds the order total",
+      "criteria": [
+        "The refunded amount is shown on the order",
+        "A refund larger than the order total is rejected"
+      ],
+      "cases": [
+        {
+          "position": 0,
+          "criterion": "The refunded amount is shown on the order",
+          "status": "pass",
+          "note": "Refunded amount shows on the order",
+          "updatedAt": "2026-12-21T16:12:13.404Z"
+        },
+        {
+          "position": 1,
+          "criterion": "A refund larger than the order total is rejected",
+          "status": "fail",
+          "note": "A refund above the total was accepted",
+          "updatedAt": "2026-12-21T16:12:13.412Z"
+        }
+      ],
+      "signoff": {
+        "state": "blocked",
+        "detail": "1 case(s) failed or are blocked."
+      }
+    },
+    "GET /api/tickets/SHOP-203": {
+      "key": "SHOP-203",
+      "title": "Order list shows totals and status",
+      "criteria": [
+        "Each order shows its id, status and total",
+        "Cancelled orders are marked as cancelled"
+      ],
+      "cases": [
+        {
+          "position": 0,
+          "criterion": "Each order shows its id, status and total",
+          "status": "pass",
+          "note": "Id, status and total shown",
+          "updatedAt": "2026-12-21T16:12:13.419Z"
+        },
+        {
+          "position": 1,
+          "criterion": "Cancelled orders are marked as cancelled",
+          "status": "pass",
+          "note": "Cancelled orders marked",
+          "updatedAt": "2026-12-21T16:12:13.427Z"
+        }
+      ],
+      "signoff": {
+        "state": "ready",
+        "detail": "All 2 cases passed."
+      }
+    },
+    "GET /api/tickets/SHOP-204": {
+      "key": "SHOP-204",
+      "title": "Export orders to CSV for the finance team",
+      "criteria": [
+        "The export contains one row per order",
+        "The export uses the same totals as the orders list",
+        "The export can be downloaded from the admin page"
+      ],
+      "cases": [
+        {
+          "position": 0,
+          "criterion": "The export contains one row per order",
+          "status": "fail",
+          "note": "Export endpoint returns 404",
+          "updatedAt": "2026-12-21T16:12:13.435Z"
+        },
+        {
+          "position": 1,
+          "criterion": "The export uses the same totals as the orders list",
+          "status": "blocked",
+          "note": "Waiting for the export endpoint",
+          "updatedAt": "2026-12-21T16:12:13.442Z"
+        },
+        {
+          "position": 2,
+          "criterion": "The export can be downloaded from the admin page",
+          "status": "blocked",
+          "note": "Waiting for the export endpoint",
+          "updatedAt": "2026-12-21T16:12:13.448Z"
+        }
+      ],
+      "signoff": {
+        "state": "blocked",
+        "detail": "3 case(s) failed or are blocked."
+      }
+    },
+    "GET /api/tickets/SHOP-205": {
+      "key": "SHOP-205",
+      "title": "Return window is shown at checkout",
+      "criteria": [
+        "The checkout page states the 30-day return window",
+        "The window is calculated from the delivery date"
+      ],
+      "cases": [
+        {
+          "position": 0,
+          "criterion": "The checkout page states the 30-day return window",
+          "status": "pass",
+          "note": "Window shown at checkout",
+          "updatedAt": "2026-12-21T16:12:13.455Z"
+        },
+        {
+          "position": 1,
+          "criterion": "The window is calculated from the delivery date",
+          "status": "pass",
+          "note": "Window shown at checkout",
+          "updatedAt": "2026-12-21T16:12:07.442Z"
+        }
+      ],
+      "signoff": {
+        "state": "ready",
+        "detail": "All 2 cases passed."
+      }
+    },
+    "GET /api/tickets/SHOP-206": {
+      "key": "SHOP-206",
+      "title": "Health check for the store API",
+      "criteria": [
+        "The health endpoint answers with status ok"
+      ],
+      "cases": [
+        {
+          "position": 0,
+          "criterion": "The health endpoint answers with status ok",
+          "status": "pass",
+          "note": "Health answers ok",
+          "updatedAt": "2026-12-21T16:12:13.461Z"
+        }
+      ],
+      "signoff": {
+        "state": "ready",
+        "detail": "All 1 cases passed."
+      }
+    },
+    "GET /api/catalog": {
+      "title": "Acme Store API",
+      "version": "1.2.0",
+      "operationCount": 5,
+      "operations": [
+        {
+          "id": "GET /health",
+          "method": "GET",
+          "path": "/health",
+          "operationId": "getHealth",
+          "summary": "Health check",
+          "description": "",
+          "tags": [
+            "system"
+          ],
+          "parameters": [],
+          "hasBody": false,
+          "deprecated": false
+        },
+        {
+          "id": "GET /items",
+          "method": "GET",
+          "path": "/items",
+          "operationId": "listItems",
+          "summary": "List catalog items",
+          "description": "",
+          "tags": [
+            "catalog"
+          ],
+          "parameters": [],
+          "hasBody": false,
+          "deprecated": false
+        },
+        {
+          "id": "GET /items/{id}",
+          "method": "GET",
+          "path": "/items/{id}",
+          "operationId": "getItem",
+          "summary": "Get one catalog item",
+          "description": "",
+          "tags": [
+            "catalog"
+          ],
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true
+            }
+          ],
+          "hasBody": false,
+          "deprecated": false
+        },
+        {
+          "id": "GET /orders",
+          "method": "GET",
+          "path": "/orders",
+          "operationId": "listOrders",
+          "summary": "List orders with totals and refunds",
+          "description": "",
+          "tags": [
+            "orders"
+          ],
+          "parameters": [],
+          "hasBody": false,
+          "deprecated": false
+        },
+        {
+          "id": "GET /orders/{id}",
+          "method": "GET",
+          "path": "/orders/{id}",
+          "operationId": "getOrder",
+          "summary": "Get one order with its line items",
+          "description": "",
+          "tags": [
+            "orders"
+          ],
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true
+            }
+          ],
+          "hasBody": false,
+          "deprecated": false
+        }
+      ]
+    },
+    "POST /api/ask how long does a refund take": {
+      "question": "how long does a refund take",
+      "searchedSections": 13,
+      "results": [
+        {
+          "file": "refunds.md",
+          "heading": "Where to see a refund",
+          "score": 1.322,
+          "snippet": "Each order shows the amount refunded so far. The orders list shows the same total that the finance export uses."
+        },
+        {
+          "file": "refunds.md",
+          "heading": "Refunds",
+          "score": 0.969,
+          "snippet": "A refund returns money to the customer. Refunds go back to the original payment method within five working days of approval."
+        },
+        {
+          "file": "refunds.md",
+          "heading": "Limits",
+          "score": 0.922,
+          "snippet": "The refunded amount can never be more than the order total. A refund request above the total is rejected with a clear message, and nothing is changed on the order."
+        },
+        {
+          "file": "refunds.md",
+          "heading": "Partial refunds",
+          "score": 0.789,
+          "snippet": "A partial refund applies to one or more items in an order, not the whole order. The remaining items stay active, and the order keeps its status until every item is refunded or cancelled."
+        },
+        {
+          "file": "orders.md",
+          "heading": "Statuses",
+          "score": 0.758,
+          "snippet": "…anded to the carrier, and delivered when the customer receives it. An order is partly refunded when at least one item was refunded and the order is still active. An order is cancelled when it was cancelled before shipping, so no refund is needed."
+        }
+      ]
+    },
+    "POST /api/ask can a customer return an item": {
+      "question": "can a customer return an item",
+      "searchedSections": 13,
+      "results": [
+        {
+          "file": "returns.md",
+          "heading": "Return shipping",
+          "score": 3.534,
+          "snippet": "Returns for faulty items are free. For other returns, the return label costs the customer the standard carrier fee."
+        },
+        {
+          "file": "returns.md",
+          "heading": "Conditions",
+          "score": 2.677,
+          "snippet": "The item is unused and in its original packaging. The return is requested through the order page, not by email."
+        },
+        {
+          "file": "returns.md",
+          "heading": "Returns",
+          "score": 2.469,
+          "snippet": "Customers can return an item within 30 days of delivery. The 30 days start on the delivery date, not the order date."
+        },
+        {
+          "file": "orders.md",
+          "heading": "Statuses",
+          "score": 1.679,
+          "snippet": "An order is shipped when it is handed to the carrier, and delivered when the customer receives it. An order is partly refunded when at least one item was refunded and the order is still active. An order is cancelled when it was cancelled before shipping, so no…"
+        },
+        {
+          "file": "refunds.md",
+          "heading": "Refunds",
+          "score": 1.177,
+          "snippet": "A refund returns money to the customer. Refunds go back to the original payment method within five working days of approval."
+        }
+      ]
+    },
+    "POST /api/ask when does a parcel ship": {
+      "question": "when does a parcel ship",
+      "searchedSections": 13,
+      "results": [
+        {
+          "file": "shipping.md",
+          "heading": "Shipping",
+          "score": 2.506,
+          "snippet": "Parcels ship from the main warehouse on the next working day when the order is placed before 14:00."
+        },
+        {
+          "file": "shipping.md",
+          "heading": "Lost parcels",
+          "score": 2.103,
+          "snippet": "If a parcel is lost in transit, the customer can request a replacement after ten working days. The support team confirms the loss with the carrier first."
+        }
+      ]
+    }
+  }
+}
