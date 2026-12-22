@@ -20,15 +20,11 @@ TestNexus AI answers all three from stored evidence. It runs a product's Playwri
 
 The engine has no product knowledge. A product is added as a **pack**: a folder under `products/` that lists its suites, features and sources.
 
+![Core features on the overview page: what each one does, its status and the tests that cover it](docs/screenshots/overview-core-features.png)
+
+*The overview page of the dashboard. Each core feature shows whether the pack turns it on, the API route it works through, and the tests that cover it.*
+
 > **Status: working prototype.** It runs end to end on a local machine. Its first real integration is an open-source order management system (OpenOMS), which is kept outside this repository. See [Limitations and known risks](#limitations-and-known-risks).
-
----
-
-## Overview
-
-The overview page lists each core feature with its status for the current pack, the API route it works through, and the tests that cover it.
-
-![Overview: core features, their status and the tests that cover them](docs/screenshots/overview-light.png)
 
 ---
 
