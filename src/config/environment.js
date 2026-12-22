@@ -18,4 +18,8 @@ export const env = Object.freeze({
   productPacksDir: process.env.PRODUCT_PACKS_DIR || "",
   targetBaseUrl: process.env.TARGET_BASE_URL || "",
   suiteTimeoutMs: number(process.env.SUITE_TIMEOUT_MINUTES, 30) * 60 * 1000,
+  // Optional local model for Ask (no API key). Empty LOCAL_MODEL keeps Ask retrieval-only.
+  localModel: process.env.LOCAL_MODEL || "",
+  localModelHost: process.env.LOCAL_MODEL_HOST || "http://127.0.0.1:11434",
+  localModelTimeoutMs: number(process.env.LOCAL_MODEL_TIMEOUT_SECONDS, 60) * 1000,
 });

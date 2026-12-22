@@ -1,5 +1,6 @@
 // Ask: answers a question from the pack's documents. The answer is the best-matching document sections, with their
-// file and heading. No model is used, so the feature works offline and every answer can be checked against its source.
+// file and heading. This module uses no model. An optional local model, written separately, may add a short answer
+// from these sections; the sections are always returned so every answer can be checked against its source.
 import { statSync } from "node:fs";
 
 import { buildIndex, listDocs, search } from "../sources/docs-index.js";
