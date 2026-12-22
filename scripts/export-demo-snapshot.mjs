@@ -2,7 +2,7 @@
 // The read-only demo build answers its API calls from this file. Start the showcase API first, then run:
 //   node scripts/export-demo-snapshot.mjs http://127.0.0.1:4000
 import { mkdirSync, writeFileSync } from "node:fs";
-import { homedir } from "node:os";
+import { homedir, tmpdir } from "node:os";
 import { dirname, resolve } from "node:path";
 
 const base = (process.argv[2] || "http://127.0.0.1:4000").replace(/\/$/, "");
@@ -32,6 +32,8 @@ for (const review of reviews.reviews) await get(`/api/pr/reviews/${review.id}`);
 const tickets = await get("/api/tickets", "/api/tickets");
 for (const ticket of tickets.tickets) await get(`/api/tickets/${ticket.key}`);
 await get("/api/catalog", "/api/catalog");
+await get("/api/release", "/api/release");
+await get("/api/packs", "/api/packs");
 
 for (const question of ASK_QUESTIONS) {
   const res = await fetch(`${base}/api/ask`, {
@@ -47,7 +49,7 @@ for (const question of ASK_QUESTIONS) {
 const home = homedir();
 const text = JSON.stringify({ generatedFrom: "showcase pack", entries: store }, null, 2)
   .split(home).join("~")
-  .split("/private/tmp/").join("<tmp>/");
+  .split(tmpdir()).join("<tmp>");
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, `${text}\n`);
 console.log(`Wrote ${Object.keys(store).length} recorded responses to ${out}`);

@@ -17,6 +17,7 @@ const views = [
   ["runs-performance", "#runs/performance", async (page) => page.getByRole("button", { name: /Show load test/ }).first().click()],
   ["environment", "#environment"],
   ["overview", "#overview/about"],
+  ["overview-how", "#overview/how"],
   ["changes-pull-requests", "#changes/pull-requests", async (page) => page.getByRole("button", { name: /feature\/partial-refunds/ }).first().click()],
   ["changes-tickets", "#changes/tickets", async (page) => page.getByRole("button", { name: /SHOP-202/ }).click()],
   ["coverage-catalog", "#coverage/catalog"],

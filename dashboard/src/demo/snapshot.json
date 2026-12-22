@@ -21,6 +21,10 @@
         "TARGET_PASSWORD": false,
         "TARGET_OAUTH_CLIENT_ID": false
       },
+      "localModel": {
+        "enabled": true,
+        "model": "qwen2.5:7b-instruct"
+      },
       "nodeVersion": "v25.9.0"
     },
     "GET /api/health": {
@@ -1275,6 +1279,92 @@
         }
       ]
     },
+    "GET /api/release": {
+      "state": "not-ready",
+      "summary": "2 gates failing. Fix them before release.",
+      "gates": [
+        {
+          "id": "suites",
+          "label": "Suites",
+          "status": "fail",
+          "detail": "1 of 6 failed on their last run."
+        },
+        {
+          "id": "tickets",
+          "label": "Ticket sign-off",
+          "status": "fail",
+          "detail": "2 of 6 blocked by a failed or blocked case."
+        },
+        {
+          "id": "performance",
+          "label": "Performance",
+          "status": "pass",
+          "detail": "No failed requests in the latest load test (20 users, 12 s)."
+        },
+        {
+          "id": "changes",
+          "label": "Change coverage",
+          "status": "pass",
+          "detail": "Every changed file is covered by a suite."
+        }
+      ],
+      "checkedAt": "2026-12-22T16:31:42.768Z",
+      "pack": "showcase"
+    },
+    "GET /api/packs": {
+      "active": "showcase",
+      "packs": [
+        {
+          "id": "demo-api",
+          "displayName": "Demo shop API",
+          "features": [
+            "api-catalog",
+            "performance",
+            "pr-analysis",
+            "ask",
+            "ticket-qa"
+          ],
+          "suites": 1,
+          "valid": true
+        },
+        {
+          "id": "demo-shop",
+          "displayName": "Demo shop",
+          "features": [],
+          "suites": 2,
+          "valid": true
+        },
+        {
+          "id": "example",
+          "displayName": "Example product",
+          "features": [],
+          "suites": 1,
+          "valid": true
+        },
+        {
+          "id": "handbook",
+          "displayName": "Employee handbook",
+          "features": [
+            "ask"
+          ],
+          "suites": 1,
+          "valid": true
+        },
+        {
+          "id": "showcase",
+          "displayName": "Acme Store",
+          "features": [
+            "api-catalog",
+            "performance",
+            "pr-analysis",
+            "ask",
+            "ticket-qa"
+          ],
+          "suites": 6,
+          "valid": true
+        }
+      ]
+    },
     "POST /api/ask how long does a refund take": {
       "question": "how long does a refund take",
       "searchedSections": 13,
@@ -1309,7 +1399,13 @@
           "score": 0.758,
           "snippet": "…anded to the carrier, and delivered when the customer receives it. An order is partly refunded when at least one item was refunded and the order is still active. An order is cancelled when it was cancelled before shipping, so no refund is needed."
         }
-      ]
+      ],
+      "mode": "local-model",
+      "written": {
+        "text": "According to [2], a refund returns money to the customer within five working days of approval.",
+        "model": "qwen2.5:7b-instruct",
+        "durationMs": 1197
+      }
     },
     "POST /api/ask can a customer return an item": {
       "question": "can a customer return an item",
@@ -1345,7 +1441,13 @@
           "score": 1.177,
           "snippet": "A refund returns money to the customer. Refunds go back to the original payment method within five working days of approval."
         }
-      ]
+      ],
+      "mode": "local-model",
+      "written": {
+        "text": "Yes, customers can return an item within 30 days of delivery. [3]",
+        "model": "qwen2.5:7b-instruct",
+        "durationMs": 1055
+      }
     },
     "POST /api/ask when does a parcel ship": {
       "question": "when does a parcel ship",
@@ -1363,7 +1465,13 @@
           "score": 2.103,
           "snippet": "If a parcel is lost in transit, the customer can request a replacement after ten working days. The support team confirms the loss with the carrier first."
         }
-      ]
+      ],
+      "mode": "local-model",
+      "written": {
+        "text": "Parcels ship from the main warehouse on the next working day when the order is placed before 14:00 [1].",
+        "model": "qwen2.5:7b-instruct",
+        "durationMs": 1250
+      }
     }
   }
 }
