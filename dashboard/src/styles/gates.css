@@ -1,0 +1,75 @@
+/* Release gates: one card per gate, with its state. Colours come from the dashboard's own tokens. */
+.gates .gate-state {
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.gate-state-ready { background: var(--ok-bg); color: var(--ok); }
+.gate-state-conditional { background: var(--warn-bg); color: var(--warn); }
+.gate-state-not-ready { background: var(--bad-bg); color: var(--bad); }
+
+.gate-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.gate {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+.gate-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.gate-label { font-weight: 650; }
+.gate-pill {
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.gate-pill-pass { background: var(--ok-bg); color: var(--ok); }
+.gate-pill-check { background: var(--warn-bg); color: var(--warn); }
+.gate-pill-fail { background: var(--bad-bg); color: var(--bad); }
+.gate p { margin: 6px 0 0; }
+
+/* Packs offered by the empty state of the Suites tab. */
+.pack-start-list {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pack-start-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+.pack-start-list p { margin: 4px 0 0; }
+
+/* Changed files that no suite covers. */
+.not-covered {
+  margin: 14px 0;
+  padding: 12px 14px;
+  border: 1px dashed var(--warn);
+  border-radius: var(--radius);
+  background: var(--warn-bg);
+}
+.not-covered h3 { margin: 0 0 6px; font-size: 0.95rem; }
+.not-covered p { margin: 0; }
+.not-covered-list { margin: 8px 0 0; padding-left: 18px; }

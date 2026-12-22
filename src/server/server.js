@@ -14,9 +14,10 @@ import { handleCatalog } from "./routes/catalog.js";
 import { handleChanges } from "./routes/changes.js";
 import { handleAsk } from "./routes/ask.js";
 import { handleTickets } from "./routes/tickets.js";
+import { handleRelease } from "./routes/release.js";
 import { readFileSync } from "node:fs";
 
-const ROUTES = [handleSystem, handleSuites, handleCatalog, handlePerformance, handleChanges, handleAsk, handleTickets];
+const ROUTES = [handleSystem, handleRelease, handleSuites, handleCatalog, handlePerformance, handleChanges, handleAsk, handleTickets];
 
 /** The one run in progress, shared by suites and load tests, because both use the same target. */
 function createLock() {
@@ -44,7 +45,7 @@ function tokenMatches(given, expected) {
  * Options: `pack` (validated), `targetBaseUrl`, `apiToken` (when set, every /api route except health needs it),
  * `runSuite`, `loadSuiteList`, `fetchImpl` and `timeoutMs` (replaceable in tests).
  */
-export function createApiServer({ db, pack, targetBaseUrl = "", apiToken = "", runSuite = defaultRunSuite, loadSuiteList = loadSuites, timeoutMs, fetchImpl } = {}) {
+export function createApiServer({ db, pack, targetBaseUrl = "", apiToken = "", runSuite = defaultRunSuite, loadSuiteList = loadSuites, timeoutMs, fetchImpl, localModel = null } = {}) {
   if (!db || !pack) throw new Error("createApiServer needs db and pack");
 
   const ctx = {
@@ -53,6 +54,7 @@ export function createApiServer({ db, pack, targetBaseUrl = "", apiToken = "", r
     targetBaseUrl,
     timeoutMs,
     fetchImpl,
+    localModel,
     runSuite,
     loadSuiteList,
     features: new Set(pack.features || []),

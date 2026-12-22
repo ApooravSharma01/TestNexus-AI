@@ -4,8 +4,9 @@ import { formatDuration, relativeTime } from "../lib/format.js";
 import { releaseVerdict } from "../lib/release.js";
 import { StatusBadge } from "./StatusBadge.jsx";
 import { Stat } from "./Stat.jsx";
+import { ReleaseGates } from "./ReleaseGates.jsx";
 
-export function ReleaseView({ suites, ticketsEnabled, onOpenSuites, onOpenTickets }) {
+export function ReleaseView({ suites, ticketsEnabled, onOpenSuites, onOpenTickets, gatesKey }) {
   const verdict = releaseVerdict(suites);
   const [tickets, setTickets] = useState(null);
 
@@ -26,13 +27,14 @@ export function ReleaseView({ suites, ticketsEnabled, onOpenSuites, onOpenTicket
         <Stat label="Last run" value={lastRun ? relativeTime(lastRun.startedAt) : "never"} hint={lastRun ? lastRun.status : "run a suite to start"} tone={lastRun?.status === "passed" ? "ok" : lastRun ? "bad" : "warn"} />
         {ticketsEnabled && tickets && <Stat label="Tickets ready" value={`${tickets.filter((t) => t.signoff.state === "ready").length} / ${tickets.length}`} tone="accent" hint="signed off" />}
       </div>
+      <ReleaseGates refreshKey={gatesKey} />
       <section className={`panel verdict verdict-${verdict.state}`} aria-labelledby="release-heading">
         <div className="panel-head">
           <div>
-            <p className="eyebrow">Release readiness</p>
-            <h2 id="release-heading">{verdict.title}</h2>
+            <p className="eyebrow">Suite results</p>
+            <h2 id="release-heading">{verdict.title === "Ready" ? "All suites passed" : verdict.title === "Not ready" ? "Suites failing" : verdict.title}</h2>
             <p className="muted">{verdict.detail}</p>
-            <p className="muted small">Based only on each suite&rsquo;s last run. A suite that has never run counts as not passed.</p>
+            <p className="muted small">The release verdict above combines the suites with tickets, load tests and change coverage. This panel shows the suites only.</p>
           </div>
           {verdict.state !== "none" && (
             <button type="button" className="button ghost" onClick={onOpenSuites}>

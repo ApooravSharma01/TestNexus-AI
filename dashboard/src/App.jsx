@@ -15,6 +15,15 @@ import { TicketQa } from "./components/TicketQa.jsx";
 import { Ask } from "./components/Ask.jsx";
 import { EnvStatus } from "./components/EnvStatus.jsx";
 import { Overview } from "./components/Overview.jsx";
+import { HowItWorks } from "./components/HowItWorks.jsx";
+
+const FEATURE_LABELS = [
+  { id: "api-catalog", label: "API catalog" },
+  { id: "performance", label: "performance" },
+  { id: "pr-analysis", label: "pull requests" },
+  { id: "ask", label: "Ask" },
+  { id: "ticket-qa", label: "Ticket to QA" },
+];
 
 const POLL_IDLE_MS = 5000;
 const POLL_BUSY_MS = 1500;
@@ -132,6 +141,7 @@ export function App() {
         ticketsEnabled={(pack.features || []).includes("ticket-qa")}
         onOpenSuites={() => go("runs", "suites")}
         onOpenTickets={() => go("changes", "tickets")}
+        gatesKey={updatedAt}
       />
     );
   } else if (route.area === "runs" && route.view === "suites") {
@@ -148,6 +158,8 @@ export function App() {
     content = <Catalog />;
   } else if (route.area === "coverage" && route.view === "ask") {
     content = <Ask />;
+  } else if (route.area === "overview" && route.view === "how") {
+    content = <HowItWorks />;
   } else if (route.area === "overview") {
     content = <Overview />;
   }
@@ -218,7 +230,7 @@ export function App() {
       <main id="main">{content}</main>
       <footer className="app-footer">
         <span>TestNexus AI · product-independent QA engine</span>
-        <span>Suites, API catalog, performance, pull requests, Ask and Ticket to QA</span>
+        <span>{FEATURE_LABELS.filter((item) => (pack.features || []).includes(item.id)).map((item) => item.label).join(", ") || "Suites and the release verdict"}</span>
         <span className="made-by">Made with <span aria-label="love" role="img">❤️</span> by Apoorav Sharma</span>
       </footer>
     </div>
