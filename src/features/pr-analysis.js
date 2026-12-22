@@ -1,5 +1,5 @@
 // Pull-request analysis: which suites a change needs, and which changed files no suite covers.
-// Coverage rules come from the pack (coverage.json): [{ "paths": ["src/checkout/**"], "suites": ["checkout-e2e"] }].
+// Coverage rules come from the pack (coverage.json): [{ "paths": ["src/<area>/**"], "suites": ["<suite-id>"] }].
 
 /** A glob with ** (any folders), * (within one folder) and ? (one character), anchored to the whole path. */
 export function globToRegex(glob) {
