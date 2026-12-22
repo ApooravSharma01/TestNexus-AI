@@ -92,6 +92,19 @@ export function PrAnalysis() {
               <strong>Run:</strong> {review.suggestedSuites.map((id) => <code key={id} className="chip-code">{id}</code>)}
             </p>
           )}
+          <section className="not-covered" aria-labelledby="not-covered-title">
+            <h3 id="not-covered-title">Not covered by any suite</h3>
+            {review.unmapped?.length > 0 ? (
+              <>
+                <p className="small">{review.unmapped.length} changed file(s) have no suite. A passing run of the suites above does not prove them.</p>
+                <ul className="not-covered-list">
+                  {review.unmapped.map((path) => <li key={path} className="mono small">{path}</li>)}
+                </ul>
+              </>
+            ) : (
+              <p className="small muted">Every changed file maps to at least one suite.</p>
+            )}
+          </section>
           {review.unknownSuites?.length > 0 && (
             <p className="notice notice-warn" role="note">
               The coverage file names suites this pack does not define: {review.unknownSuites.join(", ")}.

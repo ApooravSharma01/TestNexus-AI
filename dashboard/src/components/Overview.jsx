@@ -6,9 +6,10 @@ const FEATURES = [
   {
     title: "Release verdict",
     feature: null,
-    what: "One answer for release readiness: each suite's last run, plus ticket sign-off. A suite that has never run counts as not passed.",
-    how: "Ready only when every suite passed on its last run.",
+    what: "Release gates from stored results: suite runs, ticket sign-off, load tests and change coverage. The same verdict is available as JSON for CI.",
+    how: "Ready when every gate passes. Conditional when a gate is not proven yet. Not ready when one fails.",
     link: { label: "Open the release summary", href: "#release/summary" },
+    proof: { route: "GET /api/release", tests: "tests/unit/release-verdict.test.js, tests/integration/packs.test.js" },
   },
   {
     title: "Suite runs",
@@ -16,6 +17,7 @@ const FEATURES = [
     what: "Run any test command from the dashboard or the terminal. Runs go one at a time, can be cancelled, and keep their output.",
     how: "Each suite is an npm script or a command listed in the pack's suites.json.",
     link: { label: "Open the suites", href: "#runs/suites" },
+    proof: { route: "POST /api/suites/:id/run", tests: "tests/unit/suite-runner.test.js, tests/unit/runs-store.test.js" },
   },
   {
     title: "Pull request analysis",
@@ -23,6 +25,7 @@ const FEATURES = [
     what: "Compare two branches of the product's repository, read-only, and see which suites cover the files that changed.",
     how: "Changed files are matched to suites by glob rules in the pack. Verdicts: covered, partly covered, uncovered.",
     link: { label: "Open pull requests", href: "#changes/pull-requests" },
+    proof: { route: "POST /api/pr/reviews", tests: "tests/unit/pr-analysis.test.js, tests/unit/git-local.test.js, tests/unit/features-api.test.js" },
   },
   {
     title: "Ticket to QA",
@@ -30,13 +33,15 @@ const FEATURES = [
     what: "Turn each acceptance criterion of a ticket into a test case, record pass, fail or blocked, and sign the ticket off.",
     how: "A ticket is ready for sign-off only when every one of its cases passed.",
     link: { label: "Open Ticket to QA", href: "#changes/tickets" },
+    proof: { route: "POST /api/tickets/:key/cases/:position", tests: "tests/unit/ticket-qa.test.js, tests/integration/packs.test.js" },
   },
   {
     title: "Ask the docs",
     feature: "ask",
     what: "Ask a question and get the document sections that answer it, ranked, with their source. This is the retrieval half of retrieval-augmented generation.",
-    how: "Ranking uses BM25 over the pack's docs. No language model writes the answer, so no text leaves the machine.",
+    how: "Ranks the pack's docs with BM25. Optionally, a local model on this machine (no API key) writes a short answer from the cited sections.",
     link: { label: "Ask the docs", href: "#coverage/ask" },
+    proof: { route: "POST /api/ask", tests: "tests/unit/docs-ask.test.js, tests/unit/local-model.test.js" },
   },
   {
     title: "Performance testing",
@@ -44,6 +49,7 @@ const FEATURES = [
     what: "Send concurrent requests to the endpoints the pack lists, and report p50, p95 and p99 latency with the error rate.",
     how: "1 to 20 users for 1 to 60 seconds. Read-only endpoints unless the pack allows writes. Shares the run lock with suites.",
     link: { label: "Open performance", href: "#runs/performance" },
+    proof: { route: "POST /api/performance/runs", tests: "tests/unit/perf-load.test.js, tests/unit/api-features.test.js" },
   },
   {
     title: "API catalog",
@@ -51,14 +57,27 @@ const FEATURES = [
     what: "Read the pack's OpenAPI 3.x file and search its operations by path, method or summary.",
     how: "Parsed once and cached. The catalog is read-only.",
     link: { label: "Open the API catalog", href: "#coverage/catalog" },
+    proof: { route: "GET /api/catalog", tests: "tests/unit/openapi.test.js, tests/unit/api-features.test.js" },
   },
   {
     title: "API chaining, in suites",
     feature: null,
-    what: "A suite is a script, so a multi-step API test can call one endpoint, use its answer in the next call, and check each step. The showcase orders check fetches the list, then each order's detail.",
+    what: "A suite is a script, so a multi-step API test can call one endpoint, use its answer in the next call, and check each step. For example: fetch a list, then check each item's detail.",
     how: "There is no visual chaining builder yet. Chains are written as code in the pack's checks.",
     link: { label: "See the suites", href: "#runs/suites" },
+    proof: { route: "a suite command, such as a multi-step check", tests: "tests/unit/suite-definitions.test.js, and the checks of each bundled pack" },
   },
+];
+
+const WALKTHROUGH = [
+  { feature: null, text: "See the release gates, and why the release is or is not ready.", href: "#release/summary" },
+  { feature: null, text: "Run a suite from the Suites tab and watch the result arrive.", href: "#runs/suites" },
+  { feature: null, text: "Open a failing run in the History tab to read its real output.", href: "#runs/history" },
+  { feature: "pr-analysis", text: "Check a change and read what no suite covers.", href: "#changes/pull-requests" },
+  { feature: "ticket-qa", text: "Record a case result and watch the ticket's sign-off change.", href: "#changes/tickets" },
+  { feature: "ask", text: "Ask the docs and read the answer with its source.", href: "#coverage/ask" },
+  { feature: "performance", text: "Start a load test and read the percentiles per endpoint.", href: "#runs/performance" },
+  { feature: null, text: "See how each feature is built, from pack input to stored result.", href: "#overview/how" },
 ];
 
 const PRINCIPLES = [
@@ -71,7 +90,7 @@ const PRINCIPLES = [
 ];
 
 const LIMITS = [
-  "Answers are generated by no language model. Ask retrieves and ranks sections of the docs.",
+  "Ask writes an answer only when a local model is set (LOCAL_MODEL). Otherwise it shows the matching sections.",
   "No visual editor for API chains. Multi-step tests are written as code in suites.",
   "Hosted git providers and REST ticket trackers are not built. Today: a local repository and a JSON file.",
   "Load tests send only read requests unless the pack explicitly allows writes.",
@@ -132,6 +151,18 @@ export function Overview() {
         </ol>
       </section>
 
+      <section className="ov-block" aria-labelledby="ov-walk-title">
+        <h2 id="ov-walk-title">Two-minute walkthrough</h2>
+        <ol className="ov-walk">
+          {WALKTHROUGH.filter((step) => step.feature === null || enabled.includes(step.feature)).map((step, index) => (
+            <li key={step.href}>
+              <span className="ov-step-num">{index + 1}</span>
+              <a href={step.href}>{step.text}</a>
+            </li>
+          ))}
+        </ol>
+      </section>
+
       <section className="ov-block" aria-labelledby="ov-features-title">
         <h2 id="ov-features-title">Core features</h2>
         <ul className="ov-grid">
@@ -145,6 +176,7 @@ export function Overview() {
                 </div>
                 <p>{item.what}</p>
                 <p className="ov-how">{item.how}</p>
+                {item.proof && <p className="ov-proof"><strong>Works through</strong> <code>{item.proof.route}</code>. <span className="muted">Tested in {item.proof.tests}.</span></p>}
                 <a className="ov-link" href={item.link.href}>{item.link.label} →</a>
               </li>
             );

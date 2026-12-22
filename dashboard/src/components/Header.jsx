@@ -18,7 +18,7 @@ export function Header({ pack, lastUpdated, apiOk, featureCount }) {
         <span className="chip" title={pack.targetLabel}>
           <span className="chip-dot" aria-hidden="true" />
           {packName}
-          {pack.id !== "none" && <span className="chip-count">{featureCount} features</span>}
+          {pack.id !== "none" && <span className="chip-count">{featureCount} feature{featureCount === 1 ? "" : "s"}</span>}
         </span>
         <span className={apiOk ? "live ok" : "live bad"} role="status">
           {apiOk ? (lastUpdated ? `Updated ${lastUpdated}` : "Connecting…") : "API not reachable"}

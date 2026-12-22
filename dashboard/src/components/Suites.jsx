@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 
 import { formatDuration, relativeTime } from "../lib/format.js";
 import { StatusBadge } from "./StatusBadge.jsx";
+import "../styles/gates.css";
 
 // Milliseconds since startedAt, read from the clock on every tick so it never starts negative.
 function useElapsed(startedAt) {
@@ -14,18 +15,26 @@ function useElapsed(startedAt) {
   return startedAt ? Math.max(0, Date.now() - new Date(startedAt).getTime()) : null;
 }
 
-const SHOWCASE_START = "PRODUCT_PACK=showcase npm run dev:all";
-
-// Shown when the active pack has no suites. It points to the showcase pack, which has a working set of suites.
+// Shown when the active pack has no suites. It offers the packs this engine found that do have suites, with the command
+// that starts each one. The engine does not name any product here.
 function NoSuites() {
-  const [copied, setCopied] = useState(false);
+  const [packs, setPacks] = useState(null);
+  const [copied, setCopied] = useState(null);
 
-  async function copy() {
+  useEffect(() => {
+    fetch("/api/packs")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((body) => setPacks(body ? body.packs.filter((pack) => pack.valid && pack.suites > 0) : []))
+      .catch(() => setPacks([]));
+  }, []);
+
+  async function copy(id) {
+    const command = `PRODUCT_PACK=${id} npm run dev:all`;
     try {
-      await navigator.clipboard.writeText(SHOWCASE_START);
-      setCopied(true);
+      await navigator.clipboard.writeText(command);
+      setCopied(id);
     } catch {
-      setCopied(false);
+      setCopied(null);
     }
   }
 
@@ -33,18 +42,28 @@ function NoSuites() {
     <section className="panel empty-state" aria-labelledby="no-suites-title">
       <h2 id="no-suites-title">No suites yet</h2>
       <p>
-        The active product pack has no suites. Add them in <code>products/&lt;id&gt;/suites.json</code>. To see a working set first,
-        start the API with the showcase pack. Live suites also need <code>TARGET_BASE_URL</code>; the README shows the full command.
+        The active product pack has no suites. Add them in <code>products/&lt;id&gt;/suites.json</code>, or start the API with a
+        pack that already has suites. Live suites also need <code>TARGET_BASE_URL</code>.
       </p>
-      <p>
-        <code>{SHOWCASE_START}</code>
-      </p>
-      <button type="button" className="button" onClick={copy}>
-        {copied ? "Copied" : "Copy the start command"}
-      </button>
-      <p className="muted" role="status">
-        {copied ? "Paste it in a terminal in the project folder." : ""}
-      </p>
+      {packs === null && <p className="muted small">Looking for packs…</p>}
+      {packs && packs.length === 0 && <p className="muted small">No other pack with suites was found in <code>products/</code>.</p>}
+      {packs && packs.length > 0 && (
+        <ul className="pack-start-list">
+          {packs.map((pack) => (
+            <li key={pack.id}>
+              <div>
+                <strong>{pack.displayName}</strong>
+                <span className="muted small"> · {pack.suites} suite{pack.suites === 1 ? "" : "s"}</span>
+                <p className="mono small">PRODUCT_PACK={pack.id} npm run dev:all</p>
+              </div>
+              <button type="button" className="button ghost small" onClick={() => copy(pack.id)}>
+                {copied === pack.id ? "Copied" : "Copy command"}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p className="muted small" role="status">{copied ? "Paste it in a terminal in the project folder." : ""}</p>
     </section>
   );
 }

@@ -21,6 +21,7 @@ const VIEWS = [
   } },
   { hash: "#environment" },
   { hash: "#overview/about" },
+  { hash: "#overview/how" },
 ];
 
 test.beforeEach(async ({ page }) => {

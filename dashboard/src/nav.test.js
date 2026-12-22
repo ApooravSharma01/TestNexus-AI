@@ -15,7 +15,7 @@ test("Overview is always last, so Release stays the landing view", () => {
   const areas = buildNav(["api-catalog", "performance", "pr-analysis", "ask", "ticket-qa"]);
   assert.equal(areas[0].id, "release");
   assert.equal(areas.at(-1).id, "overview");
-  assert.deepEqual(areas.at(-1).views.map((view) => view.id), ["about"]);
+  assert.deepEqual(areas.at(-1).views.map((view) => view.id), ["about", "how"]);
 });
 
 test("Changes and Coverage appear with their features, and each view only when its feature is on", () => {

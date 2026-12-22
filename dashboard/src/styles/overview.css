@@ -254,3 +254,48 @@
     padding: 18px;
   }
 }
+
+.ov-proof {
+  margin: 0 !important;
+  color: var(--text) !important;
+  font-size: 0.84rem !important;
+}
+
+.ov-proof code {
+  font-size: 0.82em;
+}
+
+.ov-proof .muted {
+  font-size: 0.8em;
+}
+
+/* Guided walkthrough: numbered steps, each a link to a real view. */
+.ov-walk {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ov-walk li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ov-walk a {
+  color: var(--info-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+.ov-walk a:hover { text-decoration: underline; }
+
+/* How it's built: the feature table. */
+.how-table th[scope="row"] { font-weight: 650; }
+.how-off td, .how-off th { opacity: 0.6; }
+.how-path {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 20px;
+  font-size: 0.95rem;
+}
