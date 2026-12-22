@@ -8,34 +8,27 @@
 ![SQLite](https://img.shields.io/badge/SQLite-Run%20history-003B57?logo=sqlite)
 ![Tests](https://img.shields.io/badge/Automated%20tests-160-blue)
 
-TestNexus AI helps a QA lead answer three questions with evidence:
+## The problem, as a QA manager sees it
 
-1. **Which tests does this change need?**
-2. **Did they pass, and is the evidence current?**
-3. **Can we release?**
+Three questions come up before every release, and most teams answer them from memory:
 
-It runs a product's Playwright and API suites, records every run, selects tests for a pull request, tracks ticket sign-off and load-test results, and combines them into one release verdict: **ready**, **conditional** or **not ready**. The verdict is computed by rules from stored results. No AI model decides pass or fail.
+1. **Which tests does this change need?** Running everything takes hours. Running a guess lets bugs escape.
+2. **Did the tests really prove something?** A green run does not show that the data is right, or that the run is recent.
+3. **Can we release?** The answer depends on who is asked, and on results that may be days old.
 
-The engine has no product knowledge. A product is added as a **pack**, a folder under `products/` that lists its suites, features and sources. The engine reads the pack and runs it.
+TestNexus AI answers all three from stored evidence. It runs a product's Playwright and API suites, records every run, selects tests for a pull request, tracks ticket sign-off and load-test results, and combines them into one verdict: **ready**, **conditional** or **not ready**. The verdict is computed by rules, not by an AI model.
+
+The engine has no product knowledge. A product is added as a **pack**: a folder under `products/` that lists its suites, features and sources.
 
 > **Status: working prototype.** It runs end to end on a local machine. Its first real integration is an open-source order management system (OpenOMS), which is kept outside this repository. See [Limitations and known risks](#limitations-and-known-risks).
 
-![Release view with a Not ready verdict](docs/screenshots/release-summary-light.png)
-
 ---
 
-## Contents
+## Overview
 
-- [Architecture](#architecture)
-- [What a QA lead uses it for](#what-a-qa-lead-uses-it-for)
-- [Core features](#core-features)
-- [Screenshots](#screenshots)
-- [Quick start](#quick-start)
-- [Packs](#packs)
-- [Configuration](#configuration)
-- [Testing](#testing)
-- [Project structure](#project-structure)
-- [Limitations and known risks](#limitations-and-known-risks)
+The overview page lists each core feature with its status for the current pack, the API route it works through, and the tests that cover it.
+
+![Overview: core features, their status and the tests that cover them](docs/screenshots/overview-light.png)
 
 ---
 
@@ -60,129 +53,133 @@ flowchart TD
     C --> M[(SQLite run history)]
 ```
 
-- **Dashboard.** Shows the release verdict, runs, changes, coverage and the environment. It only shows areas whose feature the pack turns on.
+- **Dashboard.** Shows the release verdict, runs, changes, coverage and the environment. It only shows an area when the pack turns on its feature.
 - **REST API.** Serves the dashboard and CI. It refuses to listen on a network address without `API_TOKEN`.
 - **QA engine.** Runs suites, analyses changes, records results and computes the verdict. It contains no product names, hosts or fixtures.
 - **Product pack.** Declares the suites, features, coverage rules and sources for one product.
-- **Run history.** Every run, load test, review and ticket result is stored locally, so a verdict can be traced back to its evidence.
-
----
-
-## What a QA lead uses it for
-
-| Question | Where to look |
-|---|---|
-| Can we ship this release? | **Release**: gates for suites, ticket sign-off, performance and change coverage |
-| What ran, and what broke? | **Runs**: suites, run history, failure output, load tests |
-| Which tests does this pull request need? | **Changes → Pull requests** |
-| Is this ticket covered, and is it signed off? | **Changes → Ticket to QA** |
-| Which API operations exist? | **Coverage → API catalog** |
-| What does the product documentation say? | **Coverage → Ask** |
-
-Each area appears only when the pack turns on the feature behind it, so the dashboard never offers a view that cannot work.
+- **Run history.** Every run, load test, review and ticket result is stored locally, so each verdict can be traced to its evidence.
 
 ---
 
 ## Core features
 
+Each feature lists the problem it solves, what it does, the decision it supports, and where it is tested.
+
 ### 1. Release verdict
 
-The verdict reads only stored results. Each gate exists only when its feature is turned on.
+- **Problem it solves:** the release decision depends on who is asked, and on stale results.
+- **What it does:** combines four gates from stored results: suites, ticket sign-off, load tests and change coverage. A gate exists only when its feature is on.
+- **Decision it supports:** *ready* when every applicable gate passes; *conditional* when a suite has never run, a ticket is open, or a change is only partly covered; *not ready* when a gate fails.
+- **Freshness rule:** a result older than 24 hours is not counted as proof of the current release.
+- **CI:** `GET /api/release` returns the same verdict as JSON, so the dashboard and the pipeline cannot disagree.
+- **Tested in:** `tests/unit/release-verdict.test.js`, `tests/integration/packs.test.js`.
 
-| Gate | Passes when | Fails when |
-|---|---|---|
-| Suites | Every suite's last run passed | A suite failed or was cancelled |
-| Ticket sign-off | Every case of every ticket passed | A case failed or is blocked |
-| Performance | The latest load test has no failed requests | Requests failed |
-| Change coverage | Every changed file maps to a suite | A changed file has no covering suite |
+### 2. Suite runs
 
-- **Ready:** every applicable gate passes.
-- **Conditional:** a suite has never run, a ticket is still open, or a change is only partly covered.
-- **Not ready:** a gate fails.
+- **Problem it solves:** a shared test environment gets hit by overlapping runs, and failures get lost in terminal output.
+- **What it does:** runs any suite listed in the pack's `suites.json`, one at a time. Each run is stored when it starts and completed when it finishes, with its exit code and the last 20,000 characters of output. A run can be cancelled, and it is recorded as cancelled, not failed. A run left running by a crashed process is marked interrupted.
+- **Decision it supports:** whether the last run of each suite passed, and why it failed.
+- **Works through:** `POST /api/suites/:id/run`.
+- **Tested in:** `tests/unit/suite-runner.test.js`, `tests/unit/runs-store.test.js`.
 
-A result older than 24 hours is not counted as proof of the current release. CI reads the same answer from `GET /api/release`, so the dashboard and the pipeline cannot disagree.
+### 3. Pull request analysis
 
-### 2. Suite runner
-
-Suites are npm scripts or commands listed in the pack's `suites.json`.
-
-- Suites run one at a time, so a shared test environment is never hit by two runs at once.
-- Each run is stored when it starts and completed when it finishes, with its exit code and the last 20,000 characters of output.
-- A cancelled suite is recorded as cancelled, not failed.
-- A run left running by a crashed process is marked interrupted, so history never shows a run that is still going.
-
-### 3. Pull request impact analysis
-
-`npm run analyze` reads a pull request's changed files from GitHub (read-only, with `GITHUB_TOKEN`) and matches them to the pack's coverage rules. Rules use path globs: `**` crosses folders and `*` stays in one folder. Each matching rule names the suites that cover it.
-
-A changed file that no rule maps never causes a silent skip. If the pack sets a `fallbackGrep`, that grep is selected. If it does not, the analysis reports an error. None of the bundled packs sets a fallback.
-
-```bash
-npm run analyze -- --project <pack> --repo <owner/name> --pr <number> --out reports/selection.json --markdown reports/selection.md
-npm run playwright-grep -- reports/selection.json reports/grep.txt
-```
-
-Selection works at the level of tags (`@smoke`, `@regression`), not individual test titles.
+- **Problem it solves:** a pull request changes files that no one checked against the test suites.
+- **What it does:** compares two branches of the product's repository, read-only, and matches each changed file to the pack's coverage rules by glob (`**` crosses folders, `*` stays in one folder). The verdict is *covered*, *partly covered* or *uncovered*.
+- **Decision it supports:** which suites to run for this change, and which changed files no suite proves.
+- **Safety rule:** a changed file that no rule maps never causes a silent skip. If the pack sets a `fallbackGrep`, that grep is selected. If it does not, the analysis reports an error. None of the bundled packs sets a fallback.
+- **Works through:** `POST /api/pr/reviews`.
+- **Tested in:** `tests/unit/pr-analysis.test.js`, `tests/unit/git-local.test.js`, `tests/unit/features-api.test.js`.
 
 ### 4. Ticket to QA
 
-A ticket's acceptance criteria become test cases, and each case starts as *not run*. A person records each result as pass, fail or blocked, with a short note.
+- **Problem it solves:** acceptance criteria turn into test cases late, and sign-off is decided by memory.
+- **What it does:** turns each acceptance criterion into a test case. Each case starts as *not run*. A person records pass, fail or blocked for each case, with a note.
+- **Decision it supports:** a ticket is ready for sign-off only when every one of its cases has passed. Sign-off itself is a human decision: the engine records it and does not make it.
+- **Works through:** `POST /api/tickets/:key/cases/:position`.
+- **Tested in:** `tests/unit/ticket-qa.test.js`, `tests/integration/packs.test.js`.
 
-Sign-off is ready only when every case has passed. Any failed or blocked case stops it. Sign-off is a human decision: the engine records it and does not make it.
+### 5. Ask the docs
 
-### 5. Ask
-
-Ask ranks the sections of the pack's documents against a question using BM25, and returns the best matches with their file and heading. Questions must be a few words to a sentence or two long.
-
-An optional local model can write a short answer from those sections. It runs only on this machine and needs no API key. If the model is missing or fails, Ask still returns the sections and says why.
+- **Problem it solves:** answers about a product's behaviour are buried in long documents, and the answer's source is hard to check.
+- **What it does:** ranks the sections of the pack's documents against a question using BM25, and returns the best matches, each cited by file and heading. An optional local model on this machine (no API key) can write a short answer from those sections. If the model is missing or fails, the sections are still returned, and the view says why.
+- **Decision it supports:** whether the documented behaviour matches what a test checks. Answers are only as good as the documents in the pack.
+- **Works through:** `POST /api/ask`.
+- **Tested in:** `tests/unit/docs-ask.test.js`, `tests/unit/local-model.test.js`.
 
 ### 6. API catalog
 
-Lists the operations in the pack's OpenAPI 3.x file, sorted by path and method, with their details, and can filter them. The catalog shows what exists. It does not show which operations are tested, so check coverage against the suites.
+- **Problem it solves:** nobody can say which API operations exist, or which of them are tested.
+- **What it does:** lists the operations in the pack's OpenAPI 3.x file, sorted by path and method, with their details, and can filter them.
+- **Decision it supports:** which endpoints need a test. The catalog shows what exists, not what is tested, so check it against the suites.
+- **Tested in:** `tests/unit/api-features.test.js`.
 
-### 7. Performance probe
+### 7. Performance testing
 
-Runs a concurrent load test against the pack's target, with limits on users and duration. It records latency percentiles (nearest-rank) and error rates per endpoint. A load test and a suite share one lock, so they never run together, and a running load test can be cancelled.
+- **Problem it solves:** a slowdown ships unnoticed, because no one keeps a baseline.
+- **What it does:** sends concurrent requests to the endpoints the pack lists, with 1 to 20 users for 1 to 60 seconds, and reports p50, p95 and p99 latency with the error rate per endpoint. Read-only endpoints are used unless the pack allows writes. A load test and a suite share one lock, so they never run together.
+- **Decision it supports:** whether the latest load test has failed requests, which feeds the release verdict.
+- **Works through:** `POST /api/performance/runs`.
+- **Tested in:** `tests/unit/perf-load.test.js`, `tests/unit/api-features.test.js`.
 
 ### 8. Run history
 
-Every run is kept in a local SQLite database (`RUNS_DB`), newest first, and can be filtered by suite.
+- **Problem it solves:** a verdict cannot be defended if the evidence behind it is gone.
+- **What it does:** keeps every run in a local SQLite database (`RUNS_DB`), newest first, filterable by suite.
+- **Decision it supports:** an audit trail for every release decision.
 
 ---
 
-## Screenshots
+## The four screenshots: a real product under test
 
-Captured from this repository's dashboard, running the showcase pack (`PRODUCT_PACK=showcase`), with `scripts/screenshots.mjs`. The data is sample data for Acme Store, a sample product. Light theme shown; dark versions are in [`docs/screenshots`](docs/screenshots).
+The screenshots below come from the OpenOMS integration. They show the agent working against a real open-source order management system, running on a staging environment. Values that identify the environment or its data are masked with `*****`.
 
-### Release: can we ship?
-
-![Release view with a Not ready verdict](docs/screenshots/release-summary-light.png)
-
-The verdict is computed from stored results. One of six suites failed on its last run and two tickets are blocked, so the release is **Not ready**. Performance and change coverage pass. The sample data includes a failing suite on purpose, so the verdict is not green.
+Some labels in them, such as **Live proofs**, **Order journey**, **Stuck orders** and the **Jira linked** status, belong to that integration build. They are not in the bundled sample packs in this repository.
 
 ### Pull request analysis
 
-![Pull request analysis](docs/screenshots/changes-pull-requests-light.png)
+![Pull request analysis against the integration](docs/readme-assets/1-PR-analysis.png)
 
-`main → feature/partial-refunds` is **Partly covered**: two changed files, +8 −0. The suites that cover the rest of the change are listed by name. `docs/refunds.md` has no covering suite, and the view says a passing run does not prove it.
+The **Changes → Pull request** view for a closed pull request, with masked number, title and file count.
+
+- **Verdict:** "Not proven yet" in red. It states how many changed APIs are proven on staging and what the next step is.
+- **Changed APIs:** each changed endpoint with its method and masked path, tagged "Proof before change".
+- **Actions:** copy a go/no-go summary, or download the decision as a Word document.
+- **Analyse another PR:** takes a pull request number.
 
 ### Ticket to QA
 
-![Ticket to QA](docs/screenshots/changes-tickets-light.png)
+![Ticket to QA against the integration](docs/readme-assets/2-Ticket-to-QA.png)
 
-Ticket `SHOP-202` is **Blocked**. Each acceptance criterion is a case with Pass, Fail and Blocked actions and the time it was recorded. One case failed, so sign-off is not possible. The ticket list shows each ticket's state, such as *Ready for sign-off*.
+The **Changes → Ticket to QA** view, with a masked ticket list.
 
-### Performance
-
-![Performance](docs/screenshots/runs-performance-light.png)
-
-A load test of 20 users for 12 seconds against the showcase endpoints passed: 0 errors, p95 of 1 ms. Each endpoint shows p50, p95, p99 and max latency. The form limits users to 20 and duration to 60 seconds, and warns to run only against an environment you are allowed to load.
+- **Ticket input:** accepts a Jira key or link, a GitHub pull request link, or the ticket text.
+- **Open tickets:** a row of masked ticket keys.
+- **Live activity:** a streaming feed of ticket updates.
+- **Local model badge:** shows whether the optional local model is ready.
 
 ### Ask
 
-![Ask the docs](docs/screenshots/coverage-ask-light.png)
+![Ask against the integration](docs/readme-assets/3-Ask-OMS.png)
 
-The question "how long does a refund take" searched 13 sections and returned the matches, each cited by file and heading (`refunds.md`, *Where to see a refund*, *Refunds*, *Limits*, *Partial refunds*). The view says **Retrieval only**, because no local model is set.
+The **Coverage → Ask** view.
+
+- **Question box:** a single question, with a shortcut to ask from any tab.
+- **Example questions:** grouped into learning a flow, checking a risk and looking up a record.
+- **Knowledge base panel:** the number of sources and passages, and the search accuracy.
+
+In this integration, Ask answers over a knowledge base of tickets and product areas. The bundled packs answer from their own documents only.
+
+### Performance probe
+
+![Performance probe against the integration](docs/readme-assets/4-Performance-probe.png)
+
+The **Runs → Performance** view for the OMS API.
+
+- **Summary tiles:** need action, no working input, within budget and runs kept. Values are masked.
+- **"Not counted as slow"** note: a run with no working input is not judged slow. The input has to be fixed first.
+- **OMS API health table:** each API with its status, budget, change against baseline, error count, last run and next step. Filters show only the APIs that need action.
+- **Run button:** starts the OMS read suite.
 
 ---
 
@@ -202,30 +199,11 @@ npx playwright install chromium
 Start the API and the dashboard with a pack:
 
 ```bash
-PRODUCT_PACK=demo-shop npm run dev:all
+PRODUCT_PACK=showcase npm run dev:all
 ```
 
 - Dashboard: http://localhost:5173
 - API: http://localhost:4000
-
-### Add a product
-
-```bash
-npm run pack -- new my-product --features ask,ticket-qa   # creates products/my-product with only the files those features need
-npm run pack -- check my-product                           # loads it through the same validator the API uses
-PRODUCT_PACK=my-product npm run dev:all                    # the dashboard shows only the features the pack turns on
-```
-
-### Optional: a local model for Ask
-
-Ask works without a model. To have a local model write short answers, install [Ollama](https://ollama.com), pull a model and set `LOCAL_MODEL`:
-
-```bash
-ollama pull qwen2.5:7b-instruct
-LOCAL_MODEL=qwen2.5:7b-instruct PRODUCT_PACK=showcase npm run dev:all
-```
-
-The model host must be on this machine (`LOCAL_MODEL_HOST`, default `http://127.0.0.1:11434`). The API refuses to start if the host is anywhere else.
 
 ### Sample product: the showcase
 
@@ -247,6 +225,25 @@ npm run dev:all
 ```
 
 The showcase includes passing and intentionally failing suites, so failure reporting can be seen working.
+
+### Add a product
+
+```bash
+npm run pack -- new my-product --features ask,ticket-qa   # creates products/my-product with only the files those features need
+npm run pack -- check my-product                           # loads it through the same validator the API uses
+PRODUCT_PACK=my-product npm run dev:all                    # the dashboard shows only the features the pack turns on
+```
+
+### Optional: a local model for Ask
+
+Ask works without a model. To have a local model write short answers, install [Ollama](https://ollama.com), pull a model and set `LOCAL_MODEL`:
+
+```bash
+ollama pull qwen2.5:7b-instruct
+LOCAL_MODEL=qwen2.5:7b-instruct PRODUCT_PACK=showcase npm run dev:all
+```
+
+The model host must be on this machine (`LOCAL_MODEL_HOST`, default `http://127.0.0.1:11434`). The API refuses to start if the host is anywhere else.
 
 ---
 
