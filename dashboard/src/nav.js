@@ -7,11 +7,13 @@ export function buildNav(features = []) {
     {
       id: "release",
       label: "Release",
+      hint: "Can we ship?",
       views: [{ id: "summary", label: "Summary" }],
     },
     {
       id: "runs",
       label: "Runs",
+      hint: "What ran, and what broke",
       views: [
         { id: "suites", label: "Suites" },
         { id: "history", label: "History" },
@@ -23,6 +25,7 @@ export function buildNav(features = []) {
     areas.push({
       id: "changes",
       label: "Changes",
+      hint: "What changed, and is it tested?",
       views: [
         ...(has("pr-analysis") ? [{ id: "pull-requests", label: "Pull requests" }] : []),
         ...(has("ticket-qa") ? [{ id: "tickets", label: "Ticket to QA" }] : []),
@@ -33,6 +36,7 @@ export function buildNav(features = []) {
     areas.push({
       id: "coverage",
       label: "Coverage",
+      hint: "Where are the gaps?",
       views: [
         ...(has("api-catalog") ? [{ id: "catalog", label: "API catalog" }] : []),
         ...(has("ask") ? [{ id: "ask", label: "Ask the docs" }] : []),
@@ -43,6 +47,7 @@ export function buildNav(features = []) {
   areas.push({
     id: "overview",
     label: "Overview",
+    hint: "About, and how it is built",
     views: [
       { id: "about", label: "About" },
       { id: "how", label: "How it's built" },

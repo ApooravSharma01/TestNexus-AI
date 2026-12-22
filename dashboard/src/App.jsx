@@ -190,8 +190,11 @@ export function App() {
                   onClick={() => go(area.id, area.views[0].id)}
                   onKeyDown={(event) => onAreaKey(event, index)}
                 >
-                  {area.label}
-                  {area.id === "runs" && activeRun && <span className="dot" aria-label="A run is in progress" />}
+                  <span className="tab-label">
+                    {area.label}
+                    {area.id === "runs" && activeRun && <span className="dot" aria-label="A run is in progress" />}
+                  </span>
+                  {area.hint && <span className="tab-hint">{area.hint}</span>}
                 </button>
               );
             })}

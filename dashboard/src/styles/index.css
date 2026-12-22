@@ -1432,3 +1432,49 @@ select:focus-visible {
 .panel > h2 + .facts {
   margin-top: 14px;
 }
+
+/* Area navigation as cards: each area names the question it answers. */
+.nav-row nav {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+.nav-row .tabs {
+  width: 100%;
+  overflow: visible;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.nav-row .tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  text-align: left;
+  padding: 14px 16px;
+  border: 1px solid var(--border, #e3e6ee);
+  border-radius: 12px;
+  background: var(--surface, #fff);
+}
+.nav-row .tab[aria-selected="true"] {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.15);
+}
+.tab-label {
+  font-weight: 600;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.tab-hint {
+  font-size: 12.5px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  font-weight: 400;
+  color: var(--muted);
+}
