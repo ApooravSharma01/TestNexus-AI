@@ -17,7 +17,8 @@ A product-independent test runner and dashboard. The engine has no product knowl
 - `products/`: packs. See `products/README.md`.
 
 ## Checks
-- `npm test`: unit tests.
+- `npm test`: unit and integration tests, including every pack through the API and the independence check.
+- `npm run pack -- check <id>`: loads a pack through the same validator the API uses.
 - `npm run check`: syntax of `src/` and `tests/`.
 - `npm run test:e2e`: browser tests of `demo-app/`.
 - `npm run dashboard:build`: production build of the dashboard.

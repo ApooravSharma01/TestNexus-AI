@@ -6,7 +6,7 @@
 ![React](https://img.shields.io/badge/React-Frontend-61DAFB?logo=react)
 ![Playwright](https://img.shields.io/badge/Playwright-Automation-2EAD33)
 ![SQLite](https://img.shields.io/badge/SQLite-Database-003B57?logo=sqlite)
-![Tests](https://img.shields.io/badge/Automated%20Tests-128-blue)
+![Tests](https://img.shields.io/badge/Automated%20Tests-158-blue)
 
 ## Overview
 
@@ -35,13 +35,13 @@ Its modular, product-independent architecture enables the integration of differe
 
 | Feature | Description |
 |---|---|
-| Release Intelligence | Assess release readiness using test suite results and QA sign-off information. |
+| Release Intelligence | Release gates from stored results: suite runs, ticket sign-off, load tests and change coverage. The verdict is ready, conditional or not ready, and CI reads the same answer from `GET /api/release`. |
 | Automation Suite Runner | Execute, monitor, cancel, and manage registered automation suites. |
 | PR Impact Analysis | Analyze Git changes, identify impacted files, recommend mapped regression suites, and highlight coverage gaps. |
 | Ticket to QA | Transform acceptance criteria into structured test cases and manage validation and QA sign-off. |
-| Product Knowledge Assistant | Retrieve relevant product information from integrated documentation using BM25 ranking and source references. |
+| Product Knowledge Assistant | Retrieves the document sections that answer a question, ranked with BM25 and cited by file and heading. An optional local model, with no API key and running on this machine, writes a short answer from those sections. |
 | API Catalog | Explore and search product API endpoints using OpenAPI specifications. |
-| API Chaining | Execute multi-step API testing workflows through scripted automation suites. |
+| API Chaining | Multi-step API checks written as scripts in a pack, where each step uses the previous answer. There is no visual chain builder yet. |
 | Performance Testing | Execute concurrent load tests and analyze response times, latency percentiles, and error rates. |
 | Execution History | Track historical test runs, execution duration, outcomes, and failure logs. |
 | Product Integration | Integrate different Products Under Test through configurable product packs. |
@@ -60,7 +60,28 @@ Each product pack defines its own:
 - Performance testing endpoints
 - Target environment configurations
 
-The bundled Acme Store showcase demonstrates the platform's capabilities through an integrated sample product.
+The bundled Acme Store showcase demonstrates the platform's capabilities through an integrated sample product. Four more packs ship with the repository: `demo-shop` and `demo-api` (browser and API checks), `handbook` (an employee handbook with only the Ask feature), and `example` (a template).
+
+### Add a product in three commands
+
+```bash
+npm run pack -- new my-product --features ask,ticket-qa   # creates products/my-product with only the files those features need
+npm run pack -- check my-product                           # loads it through the same validator the API uses
+PRODUCT_PACK=my-product npm run dev:all                    # the dashboard shows only the features the pack turns on
+```
+
+The engine is tested for independence. `tests/integration/independence.test.js` fails if any pack's name appears in engine code, and `tests/integration/packs.test.js` checks that every pack's features answer exactly when the pack turns them on.
+
+### Test selection for pull requests (CI)
+
+`npm run analyze` reads a GitHub pull request's changed files (read-only, with `GITHUB_TOKEN`), matches them to the pack's coverage rules, and writes the Playwright grep expression to run. `npm run playwright-grep` turns that report into the grep string. A changed file that no rule maps selects the pack's `fallbackGrep` instead of skipping, so a gap in the rules can never skip tests silently.
+
+```bash
+npm run analyze -- --project <pack> --repo <owner/name> --pr <number> --out reports/selection.json --markdown reports/selection.md
+npm run playwright-grep -- reports/selection.json reports/grep.txt
+```
+
+An external order-management project's CI workflow uses these two commands. Its pack is kept outside this repository. Limits: the selection works at the level of tags (`@smoke`, `@regression`), not single test titles; and the pack must be readable by the CI job, which means it has to live in a repository the job checks out.
 
 ## System Architecture
 
@@ -143,6 +164,17 @@ Dashboard: http://localhost:5173
 
 Backend API: http://localhost:4000
 
+### Optional: a local model for Ask
+
+Ask works without any model. To have a local model write a short answer from the matching sections, install [Ollama](https://ollama.com), pull a model, and set `LOCAL_MODEL`:
+
+```bash
+ollama pull qwen2.5:7b-instruct
+LOCAL_MODEL=qwen2.5:7b-instruct PRODUCT_PACK=showcase npm run dev:all
+```
+
+No API key is used. The model host must be on this machine (`LOCAL_MODEL_HOST`, default `http://127.0.0.1:11434`). The API refuses to start if the host is anywhere else. If the model is missing or fails, Ask still returns the sections and says why.
+
 ### Launch the Integrated Product Showcase
 
 Terminal 1:
@@ -170,6 +202,12 @@ The showcase includes passing and intentionally failing suites to demonstrate ex
 npm run test:all
 ```
 
+| Command | What it checks |
+|---|---|
+| `npm test` | 138 unit and integration tests: the engine, every bundled pack through the API, the release verdict, and independence |
+| `npm run test:dashboard` | 16 browser tests of the dashboard with the API mocked, including an accessibility scan of every view |
+| `npm run test:e2e` | Browser tests of the demo page |
+
 ## Project Structure
 
 ```text
@@ -183,6 +221,7 @@ TestNexus-AI/
 │   ├── store/       # Persistent storage
 │   ├── catalog/     # API catalog
 │   └── perf/        # Performance testing
+├── .claude/skills/  # Claude Code skills: release verdict, add a product pack, check a pack
 ├── products/        # Product integration packs
 ├── tests/           # Automated test coverage
 ├── demo-api/        # Sample product API
