@@ -1,0 +1,9 @@
+[
+  {
+    "id": "handbook-docs-headings",
+    "label": "Every policy has a title",
+    "description": "Checks that each policy document starts with a top-level heading, so Ask can cite it by title.",
+    "live": false,
+    "command": ["node", "products/handbook/checks/docs-have-headings.js"]
+  }
+]

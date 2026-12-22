@@ -55,12 +55,15 @@ function checkPerformance(packId, performance) {
 }
 
 function checkSource(packId, key, source) {
-  const sources = { git: ["provider", "path", "baseBranch"], docs: ["provider", "dir"], tracker: ["provider", "file"], coverage: ["file"] };
+  const sources = { git: ["provider", "path", "baseBranch"], docs: ["provider", "dir"], tracker: ["provider", "file"], coverage: ["file", "fallbackGrep"] };
   const allowed = sources[key];
   if (!allowed) return;
   object(packId, source, `sources.${key}`);
   for (const field of Object.keys(source)) {
     if (!allowed.includes(field)) fail(packId, `unknown field "${field}" in sources.${key}`);
+  }
+  if (key === "coverage" && source.fallbackGrep !== undefined && (typeof source.fallbackGrep !== "string" || source.fallbackGrep.trim() === "" || source.fallbackGrep.length > 200)) {
+    fail(packId, "sources.coverage.fallbackGrep must be a non-empty string of up to 200 characters");
   }
   if (PROVIDERS[key] && !PROVIDERS[key].includes(source.provider)) {
     fail(packId, `sources.${key}.provider must be one of: ${PROVIDERS[key].join(", ")}`);

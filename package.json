@@ -21,7 +21,12 @@
     "demo-api": "node demo-api/server.js",
     "demo-api:check": "node demo-api/check.js",
     "test:dashboard": "playwright test -c playwright.dashboard.config.js",
-    "test:all": "npm test && npm run test:e2e && npm run test:dashboard"
+    "test:all": "npm test && npm run test:e2e && npm run test:dashboard",
+    "pack": "node src/commands/pack.js",
+    "analyze": "node src/commands/analyze.js",
+    "playwright-grep": "node src/commands/playwright-grep.js",
+    "test:coverage": "node --test --experimental-test-coverage",
+    "verify": "npm test && npm run check && npm run dashboard:build"
   },
   "engines": {
     "node": ">=22"

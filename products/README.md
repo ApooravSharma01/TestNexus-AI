@@ -25,7 +25,7 @@ See `products/demo-api` for a complete example that turns on all five.
 Any other key in `profile.json` is rejected, so an obsolete or misspelt field fails at startup. A pack is checked when the API starts. A broken pack stops the start and names the problem.
 
 ## Steps
-1. Copy `products/example` to `products/<id>`.
+1. Scaffold it: `npm run pack -- new <id> --features <features>`. It creates only the files those features need. Or copy `products/example` by hand.
 2. Edit `profile.json`.
 3. Add your tests as npm scripts in `package.json`, then list each one in `suites.json`. Suite ids are lowercase letters, digits and dashes, and unique.
 4. Set the pack and target in `.env`:

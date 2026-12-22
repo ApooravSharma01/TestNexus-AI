@@ -1,0 +1,10 @@
+{
+  "id": "handbook",
+  "displayName": "Employee handbook",
+  "targetLabel": "no live target",
+  "description": "A fictional company handbook. Ask answers questions from its policies. No live target is needed.",
+  "features": ["ask"],
+  "sources": {
+    "docs": { "provider": "markdown", "dir": "docs" }
+  }
+}

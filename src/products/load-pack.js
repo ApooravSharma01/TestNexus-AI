@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -7,6 +7,22 @@ import { AppError } from "../utils/app-error.js";
 import { validatePack } from "./validate-pack.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
+
+/** Every pack folder the engine can see, each with its name and whether it validates. Read-only. */
+export function listPacks(productsDir = env.productPacksDir || resolve(root, "products")) {
+  if (!existsSync(productsDir)) return [];
+  return readdirSync(productsDir)
+    .filter((name) => statSync(resolve(productsDir, name)).isDirectory() && existsSync(resolve(productsDir, name, "profile.json")))
+    .sort()
+    .map((id) => {
+      try {
+        const pack = loadPackProfile(id, { productsDir });
+        return { id, displayName: pack.displayName, features: pack.features, suites: pack.suites.length, valid: true };
+      } catch (error) {
+        return { id, displayName: id, features: [], suites: 0, valid: false, error: error.message };
+      }
+    });
+}
 
 /** The pack used when PRODUCT_PACK is empty: no suites and no features. The engine still runs. */
 export function neutralPack() {
